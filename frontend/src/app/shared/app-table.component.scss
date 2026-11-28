@@ -1,0 +1,6 @@
+@import "ag-grid-community/styles/ag-grid.css";
+@import "ag-grid-community/styles/ag-theme-quartz.css";
+
+.table-grid{width:100%;min-height:290px;--ag-font-family:"Open Sans","Segoe UI",sans-serif;--ag-font-size:13px}
+.grid-action{border:0;background:transparent;color:#16889a;padding:.25rem .35rem;cursor:pointer}
+.grid-action.delete{color:#bd362f}

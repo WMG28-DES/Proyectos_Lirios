@@ -1,0 +1,29 @@
+<div class="app-shell">
+  <aside class="sidebar">
+    <a class="brand" routerLink="/inicio" aria-label="Inicio Sunshine Bouquet">
+      <span class="brand-mark">✿</span><span><b>SUNSHINE</b><small>BOUQUET · IDEA</small></span>
+    </a>
+    <div class="profile"><div class="avatar">A</div><div><strong>Analista IDEA</strong><small>Planeación de lirios</small></div></div>
+    <nav>
+      <a routerLink="/inicio" routerLinkActive="active"><span>⌂</span>Principal</a>
+      <div class="nav-caption">CONFIGURACIÓN</div>
+      <a routerLink="/configuracion/insumos" routerLinkActive="active"><span>⇧</span>Carga de insumos</a>
+      <a routerLink="/configuracion/alertas" routerLinkActive="active"><span>⚠</span>Alertas <i *ngIf="alertCount">{{ alertCount }}</i></a>
+      <div class="nav-caption">MAESTROS</div>
+      <a routerLink="/maestros/flowers" routerLinkActive="active"><span>✿</span>Flores</a>
+      <a routerLink="/maestros/farms" routerLinkActive="active"><span>⌂</span>Fincas</a>
+      <a routerLink="/maestros/suppliers" routerLinkActive="active"><span>♧</span>Proveedores</a>
+      <a routerLink="/maestros/basket-capacity" routerLinkActive="active"><span>▦</span>Canastillas por calibre</a>
+      <a routerLink="/maestros/bulbs-per-bed" routerLinkActive="active"><span>▤</span>Bulbos por cama</a>
+      <a routerLink="/maestros/farm-priorities" routerLinkActive="active"><span>⇅</span>Orden de fincas</a>
+    </nav>
+    <div class="sidebar-footer">© Sunshine Bouquet · IDEA</div>
+  </aside>
+  <main class="main">
+    <header class="topbar">
+      <div class="crumb"><span>Principal</span><b>›</b><strong>{{ breadcrumb }}</strong></div>
+      <div class="user-chip"><span class="status-dot"></span> Entorno local <span class="user-avatar">A</span></div>
+    </header>
+    <section class="content"><router-outlet /></section>
+  </main>
+</div>
