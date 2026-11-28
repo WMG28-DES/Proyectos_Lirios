@@ -1,0 +1,122 @@
+<section class="page">
+  <div class="breadcrumb">Procesos › Seguimiento de contenedores</div>
+  <h1 class="page-title"><i class="bi bi-clipboard-check"></i> Seguimiento programado vs. real</h1>
+
+  <div class="toolbar">
+    <button class="btn btn-primary" (click)="cargar()" [disabled]="loading">
+      <i class="bi bi-arrow-clockwise"></i> Actualizar
+    </button>
+  </div>
+
+  <div style="overflow:auto; max-height: 70vh;">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Nº</th>
+          <th>Finca</th>
+          <th>Proveedores</th>
+          <th>Sem. Prog.</th>
+          <th>Sem. Real</th>
+          <th>Dif. Sem.</th>
+          <th>Canast. Prog.</th>
+          <th>Canast. Real</th>
+          <th>Dif. Canast.</th>
+          <th>Bulbos Prog.</th>
+          <th>Bulbos Real</th>
+          <th>Dif. Bulbos</th>
+          <th>Estado</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (r of rows; track r['Numero de contenedor']) {
+          <tr>
+            <td class="num">{{ r['Numero de contenedor'] }}</td>
+            <td>{{ r['Finca llegada'] }}</td>
+            <td>{{ r.Proveedores }}</td>
+            <td class="num">{{ r['Semana Llegada'] }}</td>
+            <td class="num">{{ r['Semana Llegada Real'] ?? '—' }}</td>
+            <td class="num" [class.neg]="(r['Diferencia Semanas'] ?? 0) !== 0">
+              {{ r['Diferencia Semanas'] ?? '—' }}
+            </td>
+            <td class="num">{{ r.Canastillas | numColibri }}</td>
+            <td class="num">{{ r['Canastillas Reales'] != null ? (r['Canastillas Reales'] | numColibri) : '—' }}</td>
+            <td class="num" [class.neg]="(r['Diferencia Canastillas'] ?? 0) !== 0">
+              {{ r['Diferencia Canastillas'] != null ? (r['Diferencia Canastillas'] | numColibri) : '—' }}
+            </td>
+            <td class="num">{{ r.Bulbos | numColibri }}</td>
+            <td class="num">{{ r['Bulbos Reales'] != null ? (r['Bulbos Reales'] | numColibri) : '—' }}</td>
+            <td class="num" [class.neg]="(r['Diferencia Bulbos'] ?? 0) !== 0">
+              {{ r['Diferencia Bulbos'] != null ? (r['Diferencia Bulbos'] | numColibri) : '—' }}
+            </td>
+            <td>
+              <span class="badge" [class.badge-ok]="r.Estado==='Llegó'" [class.badge-info]="r.Estado!=='Llegó'">
+                {{ r.Estado }}
+              </span>
+            </td>
+            <td>
+              <button class="btn btn-primary" (click)="abrirReal(r)">
+                <i class="bi bi-pencil-square"></i> Registrar Real
+              </button>
+            </td>
+          </tr>
+        } @empty {
+          <tr><td colspan="14">{{ loading ? 'Cargando…' : 'Sin contenedores. Genere primero la solicitud.' }}</td></tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+  @if (showForm) {
+    <div class="modal-backdrop">
+      <div class="modal-card" (click)="$event.stopPropagation()">
+        <header>Registrar llegada real — Contenedor {{ form.numero }}</header>
+        <div class="body">
+          <div class="toolbar" style="flex-direction:column;align-items:stretch">
+            <div class="field">
+              <label>Semana llegada real (AAAASS)</label>
+              <input type="number" [(ngModel)]="form.semana_llegada_real" />
+            </div>
+            <div class="field">
+              <label>Canastillas reales</label>
+              <input type="number" [(ngModel)]="form.canastillas_reales" />
+            </div>
+            <div class="field">
+              <label>Bulbos reales</label>
+              <input type="number" [(ngModel)]="form.bulbos_reales" />
+            </div>
+            <div class="field">
+              <label>Estado</label>
+              <select [(ngModel)]="form.estado">
+                <option>Llegó</option>
+                <option>En tránsito</option>
+                <option>Programado</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Observaciones</label>
+              <input [(ngModel)]="form.observaciones" />
+            </div>
+            @if (errorMsg) {
+              <div style="color:#D73D32">{{ errorMsg }}</div>
+            }
+          </div>
+        </div>
+        <footer>
+          <button class="btn btn-ghost" (click)="showForm=false">Cancelar</button>
+          <button class="btn btn-primary" (click)="guardar()">Guardar</button>
+        </footer>
+      </div>
+    </div>
+  }
+
+  @if (showOk) {
+    <div class="modal-backdrop">
+      <div class="modal-card modal-exito">
+        <header>Exitoso</header>
+        <div class="body">La llegada real se registró correctamente. Las diferencias y el saldo se actualizaron.</div>
+        <footer><button class="btn btn-primary" (click)="cerrarOk()">Aceptar</button></footer>
+      </div>
+    </div>
+  }
+</section>

@@ -1,0 +1,219 @@
+:root {
+  --colibri: #1CA5B8;
+  --secundario: #E44E9D;
+  --gris: #C4D0D9;
+  --exito: #57A641;
+  --alerta: #F29F05;
+  --error: #D73D32;
+  --info: #55B3D9;
+  --fila-alt: #E2F6F6;
+  --texto: #2c3e50;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: "Open Sans", sans-serif;
+  font-size: 13px;
+  color: var(--texto);
+  background: #f7fbfc;
+}
+
+a { color: var(--colibri); text-decoration: none; }
+
+.page {
+  padding: 16px 20px 32px;
+}
+
+.page-title {
+  margin: 0 0 4px;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--colibri);
+}
+
+.breadcrumb {
+  color: #6b7c86;
+  margin-bottom: 14px;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: end;
+  margin-bottom: 12px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.field label {
+  color: #6b7c86;
+  font-size: 12px;
+}
+
+.field input, .field select {
+  border: 1px solid var(--gris);
+  border-radius: 4px;
+  padding: 6px 8px;
+  font-family: inherit;
+  font-size: 13px;
+  min-width: 140px;
+}
+
+.btn {
+  border: none;
+  border-radius: 4px;
+  padding: 7px 14px;
+  font-family: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.btn-primary { background: var(--colibri); color: #fff; }
+.btn-secondary { background: var(--secundario); color: #fff; }
+.btn-ghost { background: #fff; border: 1px solid var(--gris); color: var(--texto); }
+.btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  border: 1px solid #e3eef1;
+}
+
+.data-table th {
+  background: var(--colibri);
+  color: #fff;
+  text-align: left;
+  padding: 8px 10px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.data-table td {
+  padding: 7px 10px;
+  border-bottom: 1px solid #eef3f5;
+}
+
+.data-table tr:nth-child(even) td { background: var(--fila-alt); }
+.data-table .num { text-align: right; font-variant-numeric: tabular-nums; }
+.data-table .neg { color: var(--error); font-weight: 700; }
+.data-table .zero { color: var(--alerta); font-weight: 600; }
+
+.badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 10px;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+}
+.badge-ok { background: var(--exito); }
+.badge-alerta { background: var(--alerta); }
+.badge-error { background: var(--error); }
+.badge-info { background: var(--info); }
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(20, 40, 50, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+}
+
+.modal-card {
+  background: #fff;
+  border-radius: 6px;
+  min-width: 360px;
+  max-width: 520px;
+  box-shadow: 0 8px 28px rgba(0,0,0,0.18);
+}
+
+.modal-card header {
+  padding: 12px 16px;
+  border-bottom: 1px solid #eef3f5;
+  font-weight: 700;
+}
+
+.modal-card .body { padding: 16px; }
+.modal-card footer {
+  padding: 12px 16px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  border-top: 1px solid #eef3f5;
+}
+
+.modal-exito header { background: var(--exito); color: #fff; }
+.modal-error header { background: var(--error); color: #fff; }
+.modal-info header { background: var(--info); color: #fff; }
+
+.rules-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 12px;
+}
+
+.rule-card {
+  background: #fff;
+  border: 1px solid #e3eef1;
+  border-radius: 6px;
+  padding: 12px;
+}
+
+.rule-card h3 {
+  margin: 0 0 6px;
+  font-size: 14px;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.rule-card ul {
+  margin: 8px 0 0;
+  padding-left: 16px;
+  max-height: 120px;
+  overflow: auto;
+}
+
+.shell-header {
+  background: linear-gradient(90deg, #1CA5B8, #1590a1);
+  color: #fff;
+  padding: 12px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.shell-nav {
+  background: #fff;
+  border-bottom: 1px solid #e3eef1;
+  display: flex;
+  gap: 4px;
+  padding: 8px 16px;
+  flex-wrap: wrap;
+}
+
+.shell-nav a {
+  padding: 6px 10px;
+  border-radius: 4px;
+  color: var(--texto);
+}
+
+.shell-nav a.active, .shell-nav a:hover {
+  background: var(--fila-alt);
+  color: var(--colibri);
+  font-weight: 600;
+}

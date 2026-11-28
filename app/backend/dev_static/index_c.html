@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <title>Colibrí — Contenedores (Porción C)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <style>
+    :root { --c:#1CA5B8; --s:#E44E9D; --g:#C4D0D9; --ok:#57A641; --al:#F29F05; --er:#D73D32; --inf:#55B3D9; --alt:#E2F6F6; }
+    *{box-sizing:border-box} body{margin:0;font:13px/1.4 "Open Sans",sans-serif;color:#2c3e50;background:#f7fbfc}
+    header{background:linear-gradient(90deg,#1CA5B8,#1590a1);color:#fff;padding:12px 20px;display:flex;justify-content:space-between;align-items:center}
+    nav{background:#fff;border-bottom:1px solid #e3eef1;display:flex;gap:6px;padding:8px 16px;flex-wrap:wrap}
+    nav button{border:0;background:transparent;padding:6px 10px;border-radius:4px;cursor:pointer;font:inherit}
+    nav button.active,nav button:hover{background:var(--alt);color:var(--c);font-weight:600}
+    main{padding:16px 20px 40px}
+    h1{margin:0 0 4px;color:var(--c);font-size:18px}
+    .crumb{color:#6b7c86;margin-bottom:12px}
+    .toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:end;margin-bottom:12px}
+    .field{display:flex;flex-direction:column;gap:2px} .field label{color:#6b7c86;font-size:12px}
+    input,select{border:1px solid var(--g);border-radius:4px;padding:6px 8px;font:inherit;min-width:130px}
+    .btn{border:0;border-radius:4px;padding:7px 14px;font:inherit;cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+    .btn-p{background:var(--c);color:#fff} .btn-s{background:var(--s);color:#fff} .btn-g{background:#fff;border:1px solid var(--g)}
+    table{width:100%;border-collapse:collapse;background:#fff;border:1px solid #e3eef1}
+    th{background:var(--c);color:#fff;text-align:left;padding:8px 10px;white-space:nowrap}
+    td{padding:7px 10px;border-bottom:1px solid #eef3f5} tr:nth-child(even) td{background:var(--alt)}
+    .num{text-align:right;font-variant-numeric:tabular-nums} .neg{color:var(--er);font-weight:700} .zero{color:var(--al);font-weight:600}
+    .badge{display:inline-block;padding:2px 8px;border-radius:10px;color:#fff;font-size:11px;font-weight:700}
+    .ok{background:var(--ok)} .al{background:var(--al)} .er{background:var(--er)} .inf{background:var(--inf)}
+    .wrap{overflow:auto;max-height:65vh}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+    .card{background:#fff;border:1px solid #e3eef1;border-radius:6px;padding:12px}
+    .card h3{margin:0 0 6px;font-size:14px;display:flex;justify-content:space-between;gap:8px}
+    .card ul{margin:8px 0 0;padding-left:16px;max-height:120px;overflow:auto}
+    .backdrop{position:fixed;inset:0;background:rgba(20,40,50,.45);display:flex;align-items:center;justify-content:center;z-index:50}
+    .modal{background:#fff;border-radius:6px;min-width:360px;max-width:520px;box-shadow:0 8px 28px rgba(0,0,0,.18)}
+    .modal header{padding:12px 16px;font-weight:700;border-bottom:1px solid #eef3f5}
+    .modal .body{padding:16px} .modal footer{padding:12px 16px;display:flex;justify-content:flex-end;gap:8px;border-top:1px solid #eef3f5}
+    .modal.ok header{background:var(--ok);color:#fff}
+    .hidden{display:none} .panel{display:none} .panel.active{display:block}
+  </style>
+</head>
+<body>
+<header>
+  <div><strong>Sunshine Bouquet — Colibrí</strong><div style="opacity:.9;font-size:12px">Porción C · Contenedores (demo localhost)</div></div>
+  <span id="status">Listo</span>
+</header>
+<nav>
+  <button class="active" data-tab="solicitud"><i class="bi bi-box-seam"></i> Solicitud</button>
+  <button data-tab="seguimiento"><i class="bi bi-clipboard-check"></i> Seguimiento</button>
+  <button data-tab="saldo"><i class="bi bi-bar-chart"></i> Saldo bulbos</button>
+  <button data-tab="reglas"><i class="bi bi-shield-check"></i> Reglas R1–R8</button>
+</nav>
+<main>
+  <section id="solicitud" class="panel active">
+    <div class="crumb">Reportes › Solicitud de contenedores</div>
+    <h1><i class="bi bi-box-seam"></i> Solicitud de contenedores</h1>
+    <div class="toolbar">
+      <div class="field"><label>Finca</label><input id="fFinca" placeholder="El Recuerdo" /></div>
+      <div class="field"><label>Proveedor</label><input id="fProv" placeholder="BOT" /></div>
+      <div class="field"><label>Semana</label><input id="fSem" type="number" placeholder="AAAASS" /></div>
+      <div class="field"><label>Calibre</label><input id="fCal" placeholder="12-14" /></div>
+      <button class="btn btn-p" onclick="loadSolicitud()"><i class="bi bi-funnel"></i> Filtrar</button>
+      <button class="btn btn-s" onclick="programar()"><i class="bi bi-arrow-repeat"></i> Recalcular</button>
+      <a class="btn btn-g" href="/api/contenedores/exportar"><i class="bi bi-file-earmark-excel"></i> Exportar</a>
+    </div>
+    <div class="wrap"><table><thead><tr>
+      <th>Nº</th><th>Sem. Llegada</th><th>Finca</th><th>Proveedor</th><th>Variedad</th><th>Calibre</th><th>Sem. Siembra</th><th>Canastillas</th><th>Bulbos</th>
+    </tr></thead><tbody id="tbSol"></tbody></table></div>
+  </section>
+
+  <section id="seguimiento" class="panel">
+    <div class="crumb">Procesos › Seguimiento</div>
+    <h1><i class="bi bi-clipboard-check"></i> Seguimiento programado vs. real</h1>
+    <div class="toolbar"><button class="btn btn-p" onclick="loadSeg()"><i class="bi bi-arrow-clockwise"></i> Actualizar</button></div>
+    <div class="wrap"><table><thead><tr>
+      <th>Nº</th><th>Finca</th><th>Proveedores</th><th>Sem Prog</th><th>Sem Real</th><th>Dif Sem</th>
+      <th>Can Prog</th><th>Can Real</th><th>Dif Can</th><th>Estado</th><th></th>
+    </tr></thead><tbody id="tbSeg"></tbody></table></div>
+  </section>
+
+  <section id="saldo" class="panel">
+    <div class="crumb">Reportes › Saldo de bulbos</div>
+    <h1><i class="bi bi-bar-chart"></i> Saldo de bulbos</h1>
+    <div class="toolbar">
+      <div class="field"><label>Variedad</label><input id="sVar" /></div>
+      <div class="field"><label>Proveedor</label><input id="sProv" /></div>
+      <div class="field"><label>Calibre</label><input id="sCal" /></div>
+      <button class="btn btn-p" onclick="loadSaldo()"><i class="bi bi-funnel"></i> Filtrar</button>
+    </div>
+    <div class="wrap"><table><thead><tr>
+      <th>Lirio</th><th>Variedad</th><th>Proveedor</th><th>Calibre</th><th>Asignación</th><th>Real/Comprometido</th><th>Programado</th><th>Saldo</th>
+    </tr></thead><tbody id="tbSal"></tbody></table></div>
+  </section>
+
+  <section id="reglas" class="panel">
+    <div class="crumb">Reportes › Cumplimiento de reglas</div>
+    <h1><i class="bi bi-shield-check"></i> Cumplimiento R1–R8</h1>
+    <div class="toolbar">
+      <button class="btn btn-p" onclick="loadReglas()"><i class="bi bi-arrow-clockwise"></i> Verificar</button>
+      <span class="badge ok">CUMPLE</span> <span class="badge al">ALERTA</span> <span class="badge er">INCUMPLE</span>
+    </div>
+    <div class="grid" id="rules"></div>
+  </section>
+</main>
+
+<div id="modal" class="backdrop hidden">
+  <div class="modal">
+    <header id="mTitle">Registrar real</header>
+    <div class="body" id="mBody"></div>
+    <footer id="mFoot"></footer>
+  </div>
+</div>
+
+<script>
+const $ = (s)=>document.querySelector(s);
+const fmt = (n)=> n==null||n==='' ? '—' : Number(n).toLocaleString('en-US');
+const setStatus = (t)=> $('#status').textContent = t;
+
+document.querySelectorAll('nav button').forEach(btn=>{
+  btn.onclick=()=>{
+    document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+    $('#'+btn.dataset.tab).classList.add('active');
+  };
+});
+
+async function api(path, opts){
+  setStatus('Cargando…');
+  const r = await fetch(path, opts);
+  if(!r.ok){
+    let msg = r.statusText;
+    try{ const j=await r.json(); msg=j.detail||JSON.stringify(j);}catch(_){}
+    setStatus('Error');
+    throw new Error(msg);
+  }
+  setStatus('Listo');
+  if(r.headers.get('content-type')?.includes('application/json')) return r.json();
+  return r;
+}
+
+function modal(title, bodyHtml, buttons, ok=false){
+  $('#modal').classList.remove('hidden');
+  $('.modal').classList.toggle('ok', !!ok);
+  $('#mTitle').textContent = title;
+  $('#mBody').innerHTML = bodyHtml;
+  $('#mFoot').innerHTML = '';
+  buttons.forEach(b=>{
+    const btn=document.createElement('button');
+    btn.className='btn '+(b.primary?'btn-p':'btn-g');
+    btn.textContent=b.label;
+    btn.onclick=()=>{ if(b.close!==false) $('#modal').classList.add('hidden'); b.onClick&&b.onClick(); };
+    $('#mFoot').appendChild(btn);
+  });
+}
+
+async function programar(){
+  try{
+    const res = await api('/api/contenedores/programar',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({forzar:true})});
+    modal('Exitoso',
+      `Programación lista: <b>${fmt(res.total_contenedores)}</b> contenedores, <b>${fmt(res.total_canastillas)}</b> canastillas.<br>
+       Reglas: ${res.reglas_ok} cumplen · ${res.reglas_alerta} alertas · ${res.reglas_incumple} incumplen.`,
+      [{label:'Aceptar',primary:true,onClick:()=>{loadSolicitud();loadSeg();loadSaldo();loadReglas();}}], true);
+  }catch(e){ modal('Error', e.message, [{label:'Aceptar',primary:true}]); }
+}
+
+async function loadSolicitud(){
+  const q = new URLSearchParams();
+  if($('#fFinca').value) q.set('finca',$('#fFinca').value);
+  if($('#fProv').value) q.set('proveedor',$('#fProv').value);
+  if($('#fSem').value) q.set('semana',$('#fSem').value);
+  if($('#fCal').value) q.set('calibre',$('#fCal').value);
+  const rows = await api('/api/contenedores/solicitud?'+q);
+  $('#tbSol').innerHTML = rows.map(r=>`<tr>
+    <td class="num">${r['Numero de contenedor']}</td>
+    <td class="num">${r['Semana Llegada']}</td>
+    <td>${r['Finca llegada']}</td><td>${r.PROVEEDOR}</td><td>${r.VARIEDAD}</td><td>${r.CALIBRES}</td>
+    <td class="num">${r['Semana Siembra']}</td>
+    <td class="num">${fmt(r.Canastillas)}</td><td class="num">${fmt(r['Asignacion Bulbos'])}</td>
+  </tr>`).join('') || '<tr><td colspan="9">Sin datos. Pulse Recalcular.</td></tr>';
+}
+
+let SEG = [];
+async function loadSeg(){
+  SEG = await api('/api/contenedores/seguimiento');
+  $('#tbSeg').innerHTML = SEG.map((r,i)=>`<tr>
+    <td class="num">${r['Numero de contenedor']}</td>
+    <td>${r['Finca llegada']}</td><td>${r.Proveedores}</td>
+    <td class="num">${r['Semana Llegada']}</td>
+    <td class="num">${r['Semana Llegada Real']??'—'}</td>
+    <td class="num ${r['Diferencia Semanas']? 'neg':''}">${r['Diferencia Semanas']??'—'}</td>
+    <td class="num">${fmt(r.Canastillas)}</td>
+    <td class="num">${r['Canastillas Reales']!=null?fmt(r['Canastillas Reales']):'—'}</td>
+    <td class="num ${r['Diferencia Canastillas']? 'neg':''}">${r['Diferencia Canastillas']!=null?fmt(r['Diferencia Canastillas']):'—'}</td>
+    <td><span class="badge ${r.Estado==='Llegó'?'ok':'inf'}">${r.Estado}</span></td>
+    <td><button class="btn btn-p" onclick="abrirReal(${i})"><i class="bi bi-pencil-square"></i> Registrar Real</button></td>
+  </tr>`).join('') || '<tr><td colspan="11">Sin contenedores.</td></tr>';
+}
+
+function abrirReal(i){
+  const r = SEG[i];
+  modal('Registrar llegada real — Contenedor '+r['Numero de contenedor'], `
+    <div class="toolbar" style="flex-direction:column;align-items:stretch">
+      <div class="field"><label>Semana llegada real</label><input id="rSem" type="number" value="${r['Semana Llegada Real']??r['Semana Llegada']}" /></div>
+      <div class="field"><label>Canastillas reales</label><input id="rCan" type="number" value="${r['Canastillas Reales']??r.Canastillas}" /></div>
+      <div class="field"><label>Bulbos reales</label><input id="rBul" type="number" value="${r['Bulbos Reales']??r.Bulbos}" /></div>
+      <div class="field"><label>Observaciones</label><input id="rObs" value="${r.Observaciones||''}" /></div>
+    </div>`, [
+    {label:'Cancelar'},
+    {label:'Guardar',primary:true,close:false,onClick:async()=>{
+      try{
+        await api('/api/contenedores/real',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
+          numero:r['Numero de contenedor'],
+          semana_llegada_real:Number($('#rSem').value),
+          canastillas_reales:Number($('#rCan').value),
+          bulbos_reales:Number($('#rBul').value),
+          estado:'Llegó', observaciones:$('#rObs').value
+        })});
+        $('#modal').classList.add('hidden');
+        modal('Exitoso','La llegada real se registró correctamente.',[{label:'Aceptar',primary:true,onClick:()=>{loadSeg();loadSaldo();}}],true);
+      }catch(e){ alert(e.message); }
+    }}
+  ]);
+}
+
+async function loadSaldo(){
+  const q=new URLSearchParams();
+  if($('#sVar').value) q.set('variedad',$('#sVar').value);
+  if($('#sProv').value) q.set('proveedor',$('#sProv').value);
+  if($('#sCal').value) q.set('calibre',$('#sCal').value);
+  const rows=await api('/api/contenedores/saldo-bulbos?'+q);
+  $('#tbSal').innerHTML=rows.map(r=>`<tr>
+    <td>${r.LIRIO}</td><td>${r.VARIEDAD}</td><td>${r.PROVEEDOR}</td><td>${r.CALIBRES}</td>
+    <td class="num">${fmt(r['Asignacion Inicial'])}</td>
+    <td class="num">${fmt(r.Real)}</td><td class="num">${fmt(r.Programado)}</td>
+    <td class="num ${r.Saldo<0?'neg':r.Saldo===0?'zero':''}">${fmt(r.Saldo)}</td>
+  </tr>`).join('')||'<tr><td colspan="8">Sin datos</td></tr>';
+}
+
+async function loadReglas(){
+  const rows=await api('/api/reglas/cumplimiento');
+  $('#rules').innerHTML=rows.map(r=>{
+    const cls=r.estado==='CUMPLE'?'ok':r.estado==='ALERTA'?'al':'er';
+    const det=(r.detalle||[]).slice(0,8).map(d=>`<li>${d}</li>`).join('');
+    return `<article class="card"><h3><span>${r.codigo} · ${r.nombre}</span><span class="badge ${cls}">${r.estado}</span></h3>
+      <div style="color:#6b7c86">${r.descripcion}</div>
+      <div style="margin-top:8px">Evaluados: <b>${r.total_evaluados}</b> · Incumplimientos: <b>${r.total_incumplimientos}</b>${r.alertas?` · Alertas: <b>${r.alertas}</b>`:''}</div>
+      ${det?`<ul>${det}</ul>`:''}</article>`;
+  }).join('');
+}
+
+(async()=>{
+  try{
+    setStatus('Programando…');
+    await api('/api/contenedores/programar',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({forzar:true})});
+    await Promise.all([loadSolicitud(), loadSeg(), loadSaldo(), loadReglas()]);
+  }catch(e){
+    console.error(e);
+    setStatus('Error inicial');
+    try{ await loadSolicitud(); }catch(_){}
+  }
+})();
+</script>
+</body>
+</html>
