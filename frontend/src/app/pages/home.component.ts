@@ -22,7 +22,8 @@ import { ApiService } from '../core/api.service';
       <p class="muted" *ngIf="!changes.length">Todavía no hay cambios registrados.</p>
     </section>
     <section class="shortcuts"><a routerLink="/configuracion/alertas">Ver alertas de parámetros</a>
-      <a routerLink="/maestros/basket-capacity">Administrar maestros</a></section>`,
+      <a routerLink="/maestros/basket-capacity">Administrar maestros</a>
+      <a routerLink="/reportes/dashboard">Validar KPIs</a></section>`,
   styles: [`
     .welcome{background:linear-gradient(115deg,#e8f8f8,#fff);border-left:5px solid #1ca5b8;padding:1.5rem 2rem;border-radius:10px}
     .welcome>span{color:#1ca5b8;text-transform:uppercase;font-size:.75rem;letter-spacing:.1em}

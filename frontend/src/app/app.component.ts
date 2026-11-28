@@ -45,6 +45,7 @@ export class AppComponent implements OnInit {
       '/maestros/equivalencias-curva': 'Maestros > Equivalencias de curva',
       '/procesos/programacion': 'Procesos > Programación de siembras',
       '/procesos/reprogramacion': 'Procesos > Reprogramación con empalme',
+      '/reportes/dashboard': 'Reportes > Validación de KPIs',
       '/reportes/programa-siembra': 'Reportes > Programa de siembra',
       '/procesos/seguimiento': 'Procesos > Seguimiento de contenedores',
       '/reportes/solicitud-contenedores': 'Reportes > Solicitud de contenedores',

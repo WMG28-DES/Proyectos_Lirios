@@ -1261,6 +1261,20 @@
   },
   {
     "LIRIO": "LILY/LILIUM L.A.",
+    "Semana Siembra": 202713,
+    "Grupo Color": "Bicolor Orange",
+    "VARIEDAD": "HEART STRING NOV",
+    "PROVEEDOR": "ONN",
+    "CALIBRES": "11-12",
+    "Crops": 2026,
+    "Asignacion Bulbos": 124,
+    "Numero de contenedor": 3,
+    "Semana Llegada": 202708,
+    "Finca llegada": "El Recuerdo",
+    "Canastillas": 1
+  },
+  {
+    "LIRIO": "LILY/LILIUM L.A.",
     "Semana Siembra": 202714,
     "Grupo Color": "Pink",
     "VARIEDAD": "COUPLET",
@@ -1281,11 +1295,11 @@
     "PROVEEDOR": "ONN",
     "CALIBRES": "11-12",
     "Crops": 2026,
-    "Asignacion Bulbos": 744,
+    "Asignacion Bulbos": 279,
     "Numero de contenedor": 3,
     "Semana Llegada": 202708,
     "Finca llegada": "El Recuerdo",
-    "Canastillas": 2
+    "Canastillas": 1
   },
   {
     "LIRIO": "LILY/LILIUM L.A.",
@@ -1323,11 +1337,53 @@
     "PROVEEDOR": "ONN",
     "CALIBRES": "11-12",
     "Crops": 2026,
+    "Asignacion Bulbos": 106,
+    "Numero de contenedor": 3,
+    "Semana Llegada": 202708,
+    "Finca llegada": "El Recuerdo",
+    "Canastillas": 1
+  },
+  {
+    "LIRIO": "LILY/LILIUM L.A.",
+    "Semana Siembra": 202715,
+    "Grupo Color": "Bicolor Orange",
+    "VARIEDAD": "HEART STRING NOV",
+    "PROVEEDOR": "ONN",
+    "CALIBRES": "11-12",
+    "Crops": 2026,
     "Asignacion Bulbos": 489,
     "Numero de contenedor": 3,
     "Semana Llegada": 202708,
     "Finca llegada": "El Recuerdo",
     "Canastillas": 1
+  },
+  {
+    "LIRIO": "LILY/LILIUM L.A.",
+    "Semana Siembra": 202715,
+    "Grupo Color": "Bicolor Orange",
+    "VARIEDAD": "HEART STRING NOV",
+    "PROVEEDOR": "ONN",
+    "CALIBRES": "11-12",
+    "Crops": 2026,
+    "Asignacion Bulbos": 863,
+    "Numero de contenedor": 3,
+    "Semana Llegada": 202708,
+    "Finca llegada": "El Recuerdo",
+    "Canastillas": 2
+  },
+  {
+    "LIRIO": "LILY/LILIUM L.A.",
+    "Semana Siembra": 202715,
+    "Grupo Color": "Bicolor Orange",
+    "VARIEDAD": "HEART STRING NOV",
+    "PROVEEDOR": "ONN",
+    "CALIBRES": "11-12",
+    "Crops": 2026,
+    "Asignacion Bulbos": 853,
+    "Numero de contenedor": 3,
+    "Semana Llegada": 202708,
+    "Finca llegada": "El Recuerdo",
+    "Canastillas": 2
   },
   {
     "LIRIO": "LILY/LILIUM L.A.",
@@ -3773,11 +3829,11 @@
     "PROVEEDOR": "ONN",
     "CALIBRES": "11-12",
     "Crops": 2026,
-    "Asignacion Bulbos": 17040,
+    "Asignacion Bulbos": 13803,
     "Numero de contenedor": 15,
     "Semana Llegada": 202716,
     "Finca llegada": "El Recuerdo",
-    "Canastillas": 35
+    "Canastillas": 28
   },
   {
     "LIRIO": "LILY/LILIUM L.A.",
@@ -3820,6 +3876,34 @@
     "Semana Llegada": 202716,
     "Finca llegada": "El Recuerdo",
     "Canastillas": 206
+  },
+  {
+    "LIRIO": "LILY/LILIUM L.A.",
+    "Semana Siembra": 202717,
+    "Grupo Color": "Bicolor Orange",
+    "VARIEDAD": "HEART STRING NOV",
+    "PROVEEDOR": "ONN",
+    "CALIBRES": "11-12",
+    "Crops": 2026,
+    "Asignacion Bulbos": 335,
+    "Numero de contenedor": 15,
+    "Semana Llegada": 202716,
+    "Finca llegada": "El Recuerdo",
+    "Canastillas": 1
+  },
+  {
+    "LIRIO": "LILY/LILIUM L.A.",
+    "Semana Siembra": 202717,
+    "Grupo Color": "Bicolor Orange",
+    "VARIEDAD": "HEART STRING NOV",
+    "PROVEEDOR": "ONN",
+    "CALIBRES": "11-12",
+    "Crops": 2026,
+    "Asignacion Bulbos": 299,
+    "Numero de contenedor": 15,
+    "Semana Llegada": 202716,
+    "Finca llegada": "El Recuerdo",
+    "Canastillas": 1
   },
   {
     "LIRIO": "LILY/LILIUM L.A.",
@@ -3927,11 +4011,11 @@
     "PROVEEDOR": "ONN",
     "CALIBRES": "11-12",
     "Crops": 2026,
-    "Asignacion Bulbos": 6972,
+    "Asignacion Bulbos": 9461,
     "Numero de contenedor": 15,
     "Semana Llegada": 202716,
     "Finca llegada": "El Recuerdo",
-    "Canastillas": 14
+    "Canastillas": 19
   },
   {
     "LIRIO": "LILY/LILIUM L.A.",
@@ -4865,11 +4949,11 @@
     "PROVEEDOR": "ONN",
     "CALIBRES": "11-12",
     "Crops": 2026,
-    "Asignacion Bulbos": 98100,
+    "Asignacion Bulbos": 95611,
     "Numero de contenedor": 21,
     "Semana Llegada": 202720,
     "Finca llegada": "El Recuerdo",
-    "Canastillas": 197
+    "Canastillas": 192
   },
   {
     "LIRIO": "LILY/LILIUM L.A.",
@@ -4935,11 +5019,11 @@
     "PROVEEDOR": "ONN",
     "CALIBRES": "12-14",
     "Crops": 2026,
-    "Asignacion Bulbos": 156684,
+    "Asignacion Bulbos": 158682,
     "Numero de contenedor": 21,
     "Semana Llegada": 202720,
     "Finca llegada": "El Recuerdo",
-    "Canastillas": 392
+    "Canastillas": 397
   },
   {
     "LIRIO": "LILY/LILIUM ORIENTAL",
@@ -5531,17 +5615,31 @@
   },
   {
     "LIRIO": "LILY/LILIUM L.A.",
+    "Semana Siembra": 202722,
+    "Grupo Color": "Bicolor Orange",
+    "VARIEDAD": "HEART STRING NOV",
+    "PROVEEDOR": "ONN",
+    "CALIBRES": "11-12",
+    "Crops": 2026,
+    "Asignacion Bulbos": 374,
+    "Numero de contenedor": 24,
+    "Semana Llegada": 202721,
+    "Finca llegada": "El Recuerdo",
+    "Canastillas": 1
+  },
+  {
+    "LIRIO": "LILY/LILIUM L.A.",
     "Semana Siembra": 202723,
     "Grupo Color": "Bicolor Orange",
     "VARIEDAD": "HEART STRING NOV",
     "PROVEEDOR": "ONN",
     "CALIBRES": "11-12",
     "Crops": 2026,
-    "Asignacion Bulbos": 14016,
+    "Asignacion Bulbos": 12615,
     "Numero de contenedor": 24,
     "Semana Llegada": 202721,
     "Finca llegada": "El Recuerdo",
-    "Canastillas": 29
+    "Canastillas": 26
   },
   {
     "LIRIO": "LILY/LILIUM L.A.",
@@ -5556,6 +5654,20 @@
     "Semana Llegada": 202721,
     "Finca llegada": "El Recuerdo",
     "Canastillas": 3
+  },
+  {
+    "LIRIO": "LILY/LILIUM L.A.",
+    "Semana Siembra": 202724,
+    "Grupo Color": "Bicolor Orange",
+    "VARIEDAD": "HEART STRING NOV",
+    "PROVEEDOR": "ONN",
+    "CALIBRES": "11-12",
+    "Crops": 2026,
+    "Asignacion Bulbos": 549,
+    "Numero de contenedor": 24,
+    "Semana Llegada": 202721,
+    "Finca llegada": "El Recuerdo",
+    "Canastillas": 2
   },
   {
     "LIRIO": "LILY/LILIUM L.A.",
@@ -5733,11 +5845,11 @@
     "PROVEEDOR": "ONN",
     "CALIBRES": "12-14",
     "Crops": 2026,
-    "Asignacion Bulbos": 103523,
+    "Asignacion Bulbos": 101525,
     "Numero de contenedor": 25,
     "Semana Llegada": 202721,
     "Finca llegada": "El Recuerdo",
-    "Canastillas": 259
+    "Canastillas": 254
   },
   {
     "LIRIO": "LILY/LILIUM ORIENTAL",
@@ -8401,6 +8513,48 @@
   },
   {
     "LIRIO": "LILY/LILIUM L.A.",
+    "Semana Siembra": 202731,
+    "Grupo Color": "Bicolor Orange",
+    "VARIEDAD": "HEART STRING NOV",
+    "PROVEEDOR": "ONN",
+    "CALIBRES": "11-12",
+    "Crops": 2026,
+    "Asignacion Bulbos": 984,
+    "Numero de contenedor": 38,
+    "Semana Llegada": 202729,
+    "Finca llegada": "El Recuerdo",
+    "Canastillas": 2
+  },
+  {
+    "LIRIO": "LILY/LILIUM L.A.",
+    "Semana Siembra": 202731,
+    "Grupo Color": "Bicolor Orange",
+    "VARIEDAD": "HEART STRING NOV",
+    "PROVEEDOR": "ONN",
+    "CALIBRES": "11-12",
+    "Crops": 2026,
+    "Asignacion Bulbos": 356,
+    "Numero de contenedor": 38,
+    "Semana Llegada": 202729,
+    "Finca llegada": "El Recuerdo",
+    "Canastillas": 1
+  },
+  {
+    "LIRIO": "LILY/LILIUM L.A.",
+    "Semana Siembra": 202731,
+    "Grupo Color": "Bicolor Orange",
+    "VARIEDAD": "HEART STRING NOV",
+    "PROVEEDOR": "ONN",
+    "CALIBRES": "11-12",
+    "Crops": 2026,
+    "Asignacion Bulbos": 260,
+    "Numero de contenedor": 38,
+    "Semana Llegada": 202729,
+    "Finca llegada": "El Recuerdo",
+    "Canastillas": 1
+  },
+  {
+    "LIRIO": "LILY/LILIUM L.A.",
     "Semana Siembra": 202729,
     "Grupo Color": "Bicolor Orange",
     "VARIEDAD": "HEART STRING NOV",
@@ -8472,6 +8626,20 @@
   {
     "LIRIO": "LILY/LILIUM L.A.",
     "Semana Siembra": 202731,
+    "Grupo Color": "Bicolor Orange",
+    "VARIEDAD": "HEART STRING NOV",
+    "PROVEEDOR": "ONN",
+    "CALIBRES": "12-14",
+    "Crops": 2026,
+    "Asignacion Bulbos": 2290,
+    "Numero de contenedor": 38,
+    "Semana Llegada": 202729,
+    "Finca llegada": "El Recuerdo",
+    "Canastillas": 6
+  },
+  {
+    "LIRIO": "LILY/LILIUM L.A.",
+    "Semana Siembra": 202731,
     "Grupo Color": "Bicolor White",
     "VARIEDAD": "SWEET ZANICA NOV",
     "PROVEEDOR": "ONN",
@@ -8491,11 +8659,11 @@
     "PROVEEDOR": "ONN",
     "CALIBRES": "12-14",
     "Crops": 2026,
-    "Asignacion Bulbos": 16172,
+    "Asignacion Bulbos": 6551,
     "Numero de contenedor": 38,
     "Semana Llegada": 202729,
     "Finca llegada": "El Recuerdo",
-    "Canastillas": 41
+    "Canastillas": 17
   },
   {
     "LIRIO": "LILY/LILIUM L.A.",
@@ -8603,11 +8771,11 @@
     "PROVEEDOR": "ONN",
     "CALIBRES": "14-16",
     "Crops": 2026,
-    "Asignacion Bulbos": 20922,
+    "Asignacion Bulbos": 25106,
     "Numero de contenedor": 38,
     "Semana Llegada": 202729,
     "Finca llegada": "El Recuerdo",
-    "Canastillas": 70
+    "Canastillas": 84
   },
   {
     "LIRIO": "LILY/LILIUM L.A.",
@@ -9466,6 +9634,20 @@
   {
     "LIRIO": "LILY/LILIUM L.A.",
     "Semana Siembra": 202733,
+    "Grupo Color": "Bicolor Orange",
+    "VARIEDAD": "HEART STRING NOV",
+    "PROVEEDOR": "ONN",
+    "CALIBRES": "12-14",
+    "Crops": 2026,
+    "Asignacion Bulbos": 896,
+    "Numero de contenedor": 46,
+    "Semana Llegada": 202732,
+    "Finca llegada": "El Recuerdo",
+    "Canastillas": 3
+  },
+  {
+    "LIRIO": "LILY/LILIUM L.A.",
+    "Semana Siembra": 202733,
     "Grupo Color": "Bicolor White",
     "VARIEDAD": "SWEET ZANICA NOV",
     "PROVEEDOR": "ONN",
@@ -9555,11 +9737,11 @@
     "PROVEEDOR": "ONN",
     "CALIBRES": "14-16",
     "Crops": 2026,
-    "Asignacion Bulbos": 4483,
+    "Asignacion Bulbos": 299,
     "Numero de contenedor": 46,
     "Semana Llegada": 202732,
     "Finca llegada": "El Recuerdo",
-    "Canastillas": 15
+    "Canastillas": 1
   },
   {
     "LIRIO": "LILY/LILIUM ORIENTAL",
@@ -12901,11 +13083,11 @@
     "PROVEEDOR": "VDB",
     "CALIBRES": "14-16",
     "Crops": 2026,
-    "Asignacion Bulbos": 18433,
+    "Asignacion Bulbos": 16590,
     "Numero de contenedor": 59,
     "Semana Llegada": 202741,
     "Finca llegada": "El Recuerdo",
-    "Canastillas": 62
+    "Canastillas": 56
   },
   {
     "LIRIO": "LILY/LILIUM ORIENTAL",
@@ -13694,6 +13876,20 @@
   {
     "LIRIO": "LILY/LILIUM L.A.",
     "Semana Siembra": 202744,
+    "Grupo Color": "Bicolor Orange",
+    "VARIEDAD": "HEART STRING NOV",
+    "PROVEEDOR": "ONN",
+    "CALIBRES": "12-14",
+    "Crops": 2026,
+    "Asignacion Bulbos": 261,
+    "Numero de contenedor": 67,
+    "Semana Llegada": 202743,
+    "Finca llegada": "El Recuerdo",
+    "Canastillas": 1
+  },
+  {
+    "LIRIO": "LILY/LILIUM L.A.",
+    "Semana Siembra": 202744,
     "Grupo Color": "Pink",
     "VARIEDAD": "PACIANO",
     "PROVEEDOR": "ONN",
@@ -13718,6 +13914,48 @@
     "Semana Llegada": 202743,
     "Finca llegada": "El Recuerdo",
     "Canastillas": 13
+  },
+  {
+    "LIRIO": "LILY/LILIUM L.A.",
+    "Semana Siembra": 202745,
+    "Grupo Color": "Bicolor Orange",
+    "VARIEDAD": "HEART STRING NOV",
+    "PROVEEDOR": "ONN",
+    "CALIBRES": "12-14",
+    "Crops": 2026,
+    "Asignacion Bulbos": 194,
+    "Numero de contenedor": 67,
+    "Semana Llegada": 202743,
+    "Finca llegada": "El Recuerdo",
+    "Canastillas": 1
+  },
+  {
+    "LIRIO": "LILY/LILIUM L.A.",
+    "Semana Siembra": 202745,
+    "Grupo Color": "Bicolor Orange",
+    "VARIEDAD": "HEART STRING NOV",
+    "PROVEEDOR": "ONN",
+    "CALIBRES": "12-14",
+    "Crops": 2026,
+    "Asignacion Bulbos": 721,
+    "Numero de contenedor": 67,
+    "Semana Llegada": 202743,
+    "Finca llegada": "El Recuerdo",
+    "Canastillas": 2
+  },
+  {
+    "LIRIO": "LILY/LILIUM L.A.",
+    "Semana Siembra": 202745,
+    "Grupo Color": "Bicolor Orange",
+    "VARIEDAD": "HEART STRING NOV",
+    "PROVEEDOR": "ONN",
+    "CALIBRES": "12-14",
+    "Crops": 2026,
+    "Asignacion Bulbos": 99,
+    "Numero de contenedor": 67,
+    "Semana Llegada": 202743,
+    "Finca llegada": "El Recuerdo",
+    "Canastillas": 1
   },
   {
     "LIRIO": "LILY/LILIUM L.A.",
@@ -13769,11 +14007,11 @@
     "PROVEEDOR": "ONN",
     "CALIBRES": "14-16",
     "Crops": 2026,
-    "Asignacion Bulbos": 7909,
+    "Asignacion Bulbos": 7119,
     "Numero de contenedor": 67,
     "Semana Llegada": 202743,
     "Finca llegada": "El Recuerdo",
-    "Canastillas": 27
+    "Canastillas": 24
   },
   {
     "LIRIO": "LILY/LILIUM L.A.",
@@ -13811,7 +14049,7 @@
     "PROVEEDOR": "ONN",
     "CALIBRES": "16-18",
     "Crops": 2026,
-    "Asignacion Bulbos": 63925,
+    "Asignacion Bulbos": 63926,
     "Numero de contenedor": 67,
     "Semana Llegada": 202743,
     "Finca llegada": "El Recuerdo",
@@ -14483,11 +14721,11 @@
     "PROVEEDOR": "ONN",
     "CALIBRES": "16-18",
     "Crops": 2026,
-    "Asignacion Bulbos": 2997,
+    "Asignacion Bulbos": 2597,
     "Numero de contenedor": 74,
     "Semana Llegada": 202745,
     "Finca llegada": "El Recuerdo",
-    "Canastillas": 15
+    "Canastillas": 13
   },
   {
     "LIRIO": "LILY/LILIUM ORIENTAL",
@@ -14497,11 +14735,11 @@
     "PROVEEDOR": "ONN",
     "CALIBRES": "16-18",
     "Crops": 2026,
-    "Asignacion Bulbos": 46946,
+    "Asignacion Bulbos": 47345,
     "Numero de contenedor": 74,
     "Semana Llegada": 202745,
     "Finca llegada": "El Recuerdo",
-    "Canastillas": 235
+    "Canastillas": 237
   },
   {
     "LIRIO": "LILY/LILIUM L.A.",
@@ -14967,17 +15205,59 @@
   },
   {
     "LIRIO": "LILY/LILIUM L.A.",
+    "Semana Siembra": 202747,
+    "Grupo Color": "Bicolor Orange",
+    "VARIEDAD": "HEART STRING NOV",
+    "PROVEEDOR": "ONN",
+    "CALIBRES": "12-14",
+    "Crops": 2026,
+    "Asignacion Bulbos": 1150,
+    "Numero de contenedor": 76,
+    "Semana Llegada": 202746,
+    "Finca llegada": "El Recuerdo",
+    "Canastillas": 3
+  },
+  {
+    "LIRIO": "LILY/LILIUM L.A.",
+    "Semana Siembra": 202747,
+    "Grupo Color": "Bicolor Orange",
+    "VARIEDAD": "HEART STRING NOV",
+    "PROVEEDOR": "ONN",
+    "CALIBRES": "12-14",
+    "Crops": 2026,
+    "Asignacion Bulbos": 87,
+    "Numero de contenedor": 76,
+    "Semana Llegada": 202746,
+    "Finca llegada": "El Recuerdo",
+    "Canastillas": 1
+  },
+  {
+    "LIRIO": "LILY/LILIUM L.A.",
     "Semana Siembra": 202746,
     "Grupo Color": "Bicolor Orange",
     "VARIEDAD": "HEART STRING NOV",
     "PROVEEDOR": "ONN",
     "CALIBRES": "14-16",
     "Crops": 2026,
-    "Asignacion Bulbos": 17454,
+    "Asignacion Bulbos": 15709,
     "Numero de contenedor": 76,
     "Semana Llegada": 202746,
     "Finca llegada": "El Recuerdo",
-    "Canastillas": 59
+    "Canastillas": 53
+  },
+  {
+    "LIRIO": "LILY/LILIUM L.A.",
+    "Semana Siembra": 202747,
+    "Grupo Color": "Bicolor Orange",
+    "VARIEDAD": "HEART STRING NOV",
+    "PROVEEDOR": "ONN",
+    "CALIBRES": "14-16",
+    "Crops": 2026,
+    "Asignacion Bulbos": 92,
+    "Numero de contenedor": 76,
+    "Semana Llegada": 202746,
+    "Finca llegada": "El Recuerdo",
+    "Canastillas": 1
   },
   {
     "LIRIO": "LILY/LILIUM ORIENTAL",
@@ -15015,11 +15295,11 @@
     "PROVEEDOR": "ONN",
     "CALIBRES": "16-18",
     "Crops": 2026,
-    "Asignacion Bulbos": 3396,
+    "Asignacion Bulbos": 3596,
     "Numero de contenedor": 76,
     "Semana Llegada": 202746,
     "Finca llegada": "El Recuerdo",
-    "Canastillas": 17
+    "Canastillas": 18
   },
   {
     "LIRIO": "LILY/LILIUM ORIENTAL",
@@ -15379,11 +15659,11 @@
     "PROVEEDOR": "ONN",
     "CALIBRES": "16-18",
     "Crops": 2026,
-    "Asignacion Bulbos": 82308,
+    "Asignacion Bulbos": 82108,
     "Numero de contenedor": 82,
     "Semana Llegada": 202748,
     "Finca llegada": "El Recuerdo",
-    "Canastillas": 412
+    "Canastillas": 411
   },
   {
     "LIRIO": "LILY/LILIUM ORIENTAL",
@@ -15967,11 +16247,11 @@
     "PROVEEDOR": "ONN",
     "CALIBRES": "16-18",
     "Crops": 2026,
-    "Asignacion Bulbos": 15997,
+    "Asignacion Bulbos": 16196,
     "Numero de contenedor": 86,
     "Semana Llegada": 202749,
     "Finca llegada": "El Recuerdo",
-    "Canastillas": 80
+    "Canastillas": 81
   },
   {
     "LIRIO": "LILY/LILIUM ORIENTAL",
@@ -15981,11 +16261,11 @@
     "PROVEEDOR": "ONN",
     "CALIBRES": "16-18",
     "Crops": 2026,
-    "Asignacion Bulbos": 33992,
+    "Asignacion Bulbos": 33793,
     "Numero de contenedor": 86,
     "Semana Llegada": 202749,
     "Finca llegada": "El Recuerdo",
-    "Canastillas": 170
+    "Canastillas": 169
   },
   {
     "LIRIO": "LILY/LILIUM ORIENTAL",
@@ -16073,6 +16353,48 @@
   },
   {
     "LIRIO": "LILY/LILIUM L.A.",
+    "Semana Siembra": 202750,
+    "Grupo Color": "Bicolor Orange",
+    "VARIEDAD": "HEART STRING NOV",
+    "PROVEEDOR": "ONN",
+    "CALIBRES": "12-14",
+    "Crops": 2026,
+    "Asignacion Bulbos": 183,
+    "Numero de contenedor": 87,
+    "Semana Llegada": 202750,
+    "Finca llegada": "El Recuerdo",
+    "Canastillas": 1
+  },
+  {
+    "LIRIO": "LILY/LILIUM L.A.",
+    "Semana Siembra": 202752,
+    "Grupo Color": "Bicolor Orange",
+    "VARIEDAD": "HEART STRING NOV",
+    "PROVEEDOR": "ONN",
+    "CALIBRES": "12-14",
+    "Crops": 2026,
+    "Asignacion Bulbos": 227,
+    "Numero de contenedor": 87,
+    "Semana Llegada": 202750,
+    "Finca llegada": "El Recuerdo",
+    "Canastillas": 1
+  },
+  {
+    "LIRIO": "LILY/LILIUM L.A.",
+    "Semana Siembra": 202803,
+    "Grupo Color": "Bicolor Orange",
+    "VARIEDAD": "HEART STRING NOV",
+    "PROVEEDOR": "ONN",
+    "CALIBRES": "12-14",
+    "Crops": 2026,
+    "Asignacion Bulbos": 628,
+    "Numero de contenedor": 87,
+    "Semana Llegada": 202750,
+    "Finca llegada": "El Recuerdo",
+    "Canastillas": 2
+  },
+  {
+    "LIRIO": "LILY/LILIUM L.A.",
     "Semana Siembra": 202803,
     "Grupo Color": "Orange",
     "VARIEDAD": "CAESAR PALACE",
@@ -16088,16 +16410,30 @@
   {
     "LIRIO": "LILY/LILIUM L.A.",
     "Semana Siembra": 202803,
+    "Grupo Color": "Bicolor Orange",
+    "VARIEDAD": "HEART STRING NOV",
+    "PROVEEDOR": "ONN",
+    "CALIBRES": "14-16",
+    "Crops": 2026,
+    "Asignacion Bulbos": 79,
+    "Numero de contenedor": 87,
+    "Semana Llegada": 202750,
+    "Finca llegada": "El Recuerdo",
+    "Canastillas": 1
+  },
+  {
+    "LIRIO": "LILY/LILIUM L.A.",
+    "Semana Siembra": 202803,
     "Grupo Color": "Pink",
     "VARIEDAD": "LIVELY",
     "PROVEEDOR": "ONN",
     "CALIBRES": "14-16",
     "Crops": 2026,
-    "Asignacion Bulbos": 146400,
+    "Asignacion Bulbos": 144900,
     "Numero de contenedor": 87,
     "Semana Llegada": 202750,
     "Finca llegada": "El Recuerdo",
-    "Canastillas": 488
+    "Canastillas": 483
   },
   {
     "LIRIO": "LILY/LILIUM ORIENTAL",
@@ -16443,11 +16779,11 @@
     "PROVEEDOR": "VDB",
     "CALIBRES": "14-16",
     "Crops": 2026,
-    "Asignacion Bulbos": 8766,
+    "Asignacion Bulbos": 7890,
     "Numero de contenedor": 91,
     "Semana Llegada": 202751,
     "Finca llegada": "El Recuerdo",
-    "Canastillas": 30
+    "Canastillas": 27
   },
   {
     "LIRIO": "LILY/LILIUM L.A.",
@@ -16499,11 +16835,11 @@
     "PROVEEDOR": "VDB",
     "CALIBRES": "16-18",
     "Crops": 2026,
-    "Asignacion Bulbos": 3000,
+    "Asignacion Bulbos": 3600,
     "Numero de contenedor": 91,
     "Semana Llegada": 202751,
     "Finca llegada": "El Recuerdo",
-    "Canastillas": 15
+    "Canastillas": 18
   },
   {
     "LIRIO": "LILY/LILIUM L.A.",
@@ -17255,11 +17591,11 @@
     "PROVEEDOR": "VDB",
     "CALIBRES": "16-18",
     "Crops": 2026,
-    "Asignacion Bulbos": 97000,
+    "Asignacion Bulbos": 96400,
     "Numero de contenedor": 99,
     "Semana Llegada": 202752,
     "Finca llegada": "El Recuerdo",
-    "Canastillas": 485
+    "Canastillas": 482
   },
   {
     "LIRIO": "LILY/LILIUM L.A.",
@@ -18355,17 +18691,31 @@
   },
   {
     "LIRIO": "LILY/LILIUM L.A.",
+    "Semana Siembra": 202804,
+    "Grupo Color": "Bicolor Orange",
+    "VARIEDAD": "HEART STRING NOV",
+    "PROVEEDOR": "ONN",
+    "CALIBRES": "12-14",
+    "Crops": 2026,
+    "Asignacion Bulbos": 2885,
+    "Numero de contenedor": 110,
+    "Semana Llegada": 202803,
+    "Finca llegada": "El Recuerdo",
+    "Canastillas": 8
+  },
+  {
+    "LIRIO": "LILY/LILIUM L.A.",
     "Semana Siembra": 202803,
     "Grupo Color": "Pink",
     "VARIEDAD": "LIVELY",
     "PROVEEDOR": "ONN",
     "CALIBRES": "14-16",
     "Crops": 2026,
-    "Asignacion Bulbos": 3600,
+    "Asignacion Bulbos": 5100,
     "Numero de contenedor": 110,
     "Semana Llegada": 202803,
     "Finca llegada": "El Recuerdo",
-    "Canastillas": 12
+    "Canastillas": 17
   },
   {
     "LIRIO": "LILY/LILIUM L.A.",
@@ -18403,11 +18753,11 @@
     "PROVEEDOR": "ONN",
     "CALIBRES": "14-16",
     "Crops": 2026,
-    "Asignacion Bulbos": 61169,
+    "Asignacion Bulbos": 57271,
     "Numero de contenedor": 110,
     "Semana Llegada": 202803,
     "Finca llegada": "El Recuerdo",
-    "Canastillas": 204
+    "Canastillas": 191
   },
   {
     "LIRIO": "LILY/LILIUM L.A.",
@@ -18468,16 +18818,30 @@
   {
     "LIRIO": "LILY/LILIUM L.A.",
     "Semana Siembra": 202804,
+    "Grupo Color": "Bicolor Orange",
+    "VARIEDAD": "HEART STRING NOV",
+    "PROVEEDOR": "VDB",
+    "CALIBRES": "14-16",
+    "Crops": 2026,
+    "Asignacion Bulbos": 2719,
+    "Numero de contenedor": 111,
+    "Semana Llegada": 202803,
+    "Finca llegada": "El Recuerdo",
+    "Canastillas": 10
+  },
+  {
+    "LIRIO": "LILY/LILIUM L.A.",
+    "Semana Siembra": 202804,
     "Grupo Color": "Orange",
     "VARIEDAD": "HONESTY",
     "PROVEEDOR": "VDB",
     "CALIBRES": "14-16",
     "Crops": 2026,
-    "Asignacion Bulbos": 49144,
+    "Asignacion Bulbos": 46147,
     "Numero de contenedor": 111,
     "Semana Llegada": 202803,
     "Finca llegada": "El Recuerdo",
-    "Canastillas": 164
+    "Canastillas": 154
   },
   {
     "LIRIO": "LILY/LILIUM ORIENTAL",
@@ -18677,6 +19041,48 @@
   },
   {
     "LIRIO": "LILY/LILIUM L.A.",
+    "Semana Siembra": 202804,
+    "Grupo Color": "Bicolor Orange",
+    "VARIEDAD": "HEART STRING NOV",
+    "PROVEEDOR": "ONN",
+    "CALIBRES": "14-16",
+    "Crops": 2026,
+    "Asignacion Bulbos": 1653,
+    "Numero de contenedor": 116,
+    "Semana Llegada": 202804,
+    "Finca llegada": "El Recuerdo",
+    "Canastillas": 6
+  },
+  {
+    "LIRIO": "LILY/LILIUM L.A.",
+    "Semana Siembra": 202804,
+    "Grupo Color": "Bicolor Orange",
+    "VARIEDAD": "HEART STRING NOV",
+    "PROVEEDOR": "ONN",
+    "CALIBRES": "14-16",
+    "Crops": 2026,
+    "Asignacion Bulbos": 711,
+    "Numero de contenedor": 116,
+    "Semana Llegada": 202804,
+    "Finca llegada": "El Recuerdo",
+    "Canastillas": 3
+  },
+  {
+    "LIRIO": "LILY/LILIUM L.A.",
+    "Semana Siembra": 202805,
+    "Grupo Color": "Pink",
+    "VARIEDAD": "BRINDISI",
+    "PROVEEDOR": "ONN",
+    "CALIBRES": "14-16",
+    "Crops": 2026,
+    "Asignacion Bulbos": 312300,
+    "Numero de contenedor": 116,
+    "Semana Llegada": 202804,
+    "Finca llegada": "El Recuerdo",
+    "Canastillas": 1041
+  },
+  {
+    "LIRIO": "LILY/LILIUM L.A.",
     "Semana Siembra": 202805,
     "Grupo Color": "Bicolor Pink",
     "VARIEDAD": "SWEET SUGAR",
@@ -18684,7 +19090,7 @@
     "CALIBRES": "12-14",
     "Crops": 2026,
     "Asignacion Bulbos": 3720,
-    "Numero de contenedor": 116,
+    "Numero de contenedor": 117,
     "Semana Llegada": 202804,
     "Finca llegada": "El Recuerdo",
     "Canastillas": 10
@@ -18698,7 +19104,7 @@
     "CALIBRES": "14-16",
     "Crops": 2026,
     "Asignacion Bulbos": 3959,
-    "Numero de contenedor": 116,
+    "Numero de contenedor": 117,
     "Semana Llegada": 202804,
     "Finca llegada": "El Recuerdo",
     "Canastillas": 14
@@ -18712,7 +19118,7 @@
     "CALIBRES": "14-16",
     "Crops": 2026,
     "Asignacion Bulbos": 10000,
-    "Numero de contenedor": 116,
+    "Numero de contenedor": 117,
     "Semana Llegada": 202804,
     "Finca llegada": "El Recuerdo",
     "Canastillas": 34
@@ -18726,7 +19132,7 @@
     "CALIBRES": "14-16",
     "Crops": 2026,
     "Asignacion Bulbos": 200000,
-    "Numero de contenedor": 116,
+    "Numero de contenedor": 117,
     "Semana Llegada": 202804,
     "Finca llegada": "El Recuerdo",
     "Canastillas": 667
@@ -18740,7 +19146,7 @@
     "CALIBRES": "14-16",
     "Crops": 2026,
     "Asignacion Bulbos": 88439,
-    "Numero de contenedor": 116,
+    "Numero de contenedor": 117,
     "Semana Llegada": 202804,
     "Finca llegada": "El Recuerdo",
     "Canastillas": 295
@@ -18754,7 +19160,7 @@
     "CALIBRES": "16-18",
     "Crops": 2026,
     "Asignacion Bulbos": 5985,
-    "Numero de contenedor": 116,
+    "Numero de contenedor": 117,
     "Semana Llegada": 202804,
     "Finca llegada": "El Recuerdo",
     "Canastillas": 30
@@ -18768,7 +19174,7 @@
     "CALIBRES": "12-14",
     "Crops": 2026,
     "Asignacion Bulbos": 17744,
-    "Numero de contenedor": 117,
+    "Numero de contenedor": 118,
     "Semana Llegada": 202804,
     "Finca llegada": "El Recuerdo",
     "Canastillas": 45
@@ -18782,7 +19188,7 @@
     "CALIBRES": "14-16",
     "Crops": 2026,
     "Asignacion Bulbos": 6870,
-    "Numero de contenedor": 117,
+    "Numero de contenedor": 118,
     "Semana Llegada": 202804,
     "Finca llegada": "El Recuerdo",
     "Canastillas": 23
@@ -18796,7 +19202,7 @@
     "CALIBRES": "14-16",
     "Crops": 2026,
     "Asignacion Bulbos": 48210,
-    "Numero de contenedor": 117,
+    "Numero de contenedor": 118,
     "Semana Llegada": 202804,
     "Finca llegada": "El Recuerdo",
     "Canastillas": 161
@@ -18810,7 +19216,7 @@
     "CALIBRES": "14-16",
     "Crops": 2026,
     "Asignacion Bulbos": 60000,
-    "Numero de contenedor": 117,
+    "Numero de contenedor": 118,
     "Semana Llegada": 202804,
     "Finca llegada": "El Recuerdo",
     "Canastillas": 200
@@ -18824,7 +19230,7 @@
     "CALIBRES": "14-16",
     "Crops": 2026,
     "Asignacion Bulbos": 20100,
-    "Numero de contenedor": 117,
+    "Numero de contenedor": 118,
     "Semana Llegada": 202804,
     "Finca llegada": "El Recuerdo",
     "Canastillas": 67
@@ -18838,7 +19244,7 @@
     "CALIBRES": "14-16",
     "Crops": 2026,
     "Asignacion Bulbos": 19900,
-    "Numero de contenedor": 117,
+    "Numero de contenedor": 118,
     "Semana Llegada": 202804,
     "Finca llegada": "El Recuerdo",
     "Canastillas": 67
@@ -18852,7 +19258,7 @@
     "CALIBRES": "14-16",
     "Crops": 2026,
     "Asignacion Bulbos": 60000,
-    "Numero de contenedor": 117,
+    "Numero de contenedor": 118,
     "Semana Llegada": 202804,
     "Finca llegada": "El Recuerdo",
     "Canastillas": 200
@@ -18866,7 +19272,7 @@
     "CALIBRES": "14-16",
     "Crops": 2026,
     "Asignacion Bulbos": 22723,
-    "Numero de contenedor": 117,
+    "Numero de contenedor": 118,
     "Semana Llegada": 202804,
     "Finca llegada": "El Recuerdo",
     "Canastillas": 76
@@ -18880,7 +19286,7 @@
     "CALIBRES": "17-19",
     "Crops": 2026,
     "Asignacion Bulbos": 36794,
-    "Numero de contenedor": 117,
+    "Numero de contenedor": 118,
     "Semana Llegada": 202804,
     "Finca llegada": "El Recuerdo",
     "Canastillas": 211
@@ -18894,7 +19300,7 @@
     "CALIBRES": "12-14",
     "Crops": 2026,
     "Asignacion Bulbos": 2465,
-    "Numero de contenedor": 118,
+    "Numero de contenedor": 119,
     "Semana Llegada": 202804,
     "Finca llegada": "El Recuerdo",
     "Canastillas": 7
@@ -18908,7 +19314,7 @@
     "CALIBRES": "12-14",
     "Crops": 2026,
     "Asignacion Bulbos": 8215,
-    "Numero de contenedor": 118,
+    "Numero de contenedor": 119,
     "Semana Llegada": 202804,
     "Finca llegada": "El Recuerdo",
     "Canastillas": 21
@@ -18922,7 +19328,7 @@
     "CALIBRES": "14-16",
     "Crops": 2026,
     "Asignacion Bulbos": 41809,
-    "Numero de contenedor": 118,
+    "Numero de contenedor": 119,
     "Semana Llegada": 202804,
     "Finca llegada": "El Recuerdo",
     "Canastillas": 140
@@ -18936,7 +19342,7 @@
     "CALIBRES": "14-16",
     "Crops": 2026,
     "Asignacion Bulbos": 208191,
-    "Numero de contenedor": 118,
+    "Numero de contenedor": 119,
     "Semana Llegada": 202804,
     "Finca llegada": "El Recuerdo",
     "Canastillas": 694
@@ -18950,7 +19356,7 @@
     "CALIBRES": "14-16",
     "Crops": 2026,
     "Asignacion Bulbos": 30697,
-    "Numero de contenedor": 118,
+    "Numero de contenedor": 119,
     "Semana Llegada": 202804,
     "Finca llegada": "El Recuerdo",
     "Canastillas": 103
@@ -18964,7 +19370,7 @@
     "CALIBRES": "14-16",
     "Crops": 2026,
     "Asignacion Bulbos": 12202,
-    "Numero de contenedor": 118,
+    "Numero de contenedor": 119,
     "Semana Llegada": 202804,
     "Finca llegada": "El Recuerdo",
     "Canastillas": 41
@@ -18978,7 +19384,7 @@
     "CALIBRES": "16-18",
     "Crops": 2026,
     "Asignacion Bulbos": 8719,
-    "Numero de contenedor": 118,
+    "Numero de contenedor": 119,
     "Semana Llegada": 202804,
     "Finca llegada": "El Recuerdo",
     "Canastillas": 44
@@ -18991,11 +19397,11 @@
     "PROVEEDOR": "VDB",
     "CALIBRES": "14-16",
     "Crops": 2026,
-    "Asignacion Bulbos": 125856,
-    "Numero de contenedor": 119,
+    "Asignacion Bulbos": 128853,
+    "Numero de contenedor": 120,
     "Semana Llegada": 202804,
     "Finca llegada": "El Recuerdo",
-    "Canastillas": 420
+    "Canastillas": 430
   },
   {
     "LIRIO": "LILY/LILIUM L.A.",
@@ -19006,7 +19412,7 @@
     "CALIBRES": "14-16",
     "Crops": 2026,
     "Asignacion Bulbos": 65313,
-    "Numero de contenedor": 119,
+    "Numero de contenedor": 120,
     "Semana Llegada": 202804,
     "Finca llegada": "El Recuerdo",
     "Canastillas": 218
@@ -19020,7 +19426,7 @@
     "CALIBRES": "14-16",
     "Crops": 2026,
     "Asignacion Bulbos": 34687,
-    "Numero de contenedor": 119,
+    "Numero de contenedor": 120,
     "Semana Llegada": 202804,
     "Finca llegada": "El Recuerdo",
     "Canastillas": 116
@@ -19033,8 +19439,8 @@
     "PROVEEDOR": "VDB",
     "CALIBRES": "14-16",
     "Crops": 2026,
-    "Asignacion Bulbos": 85093,
-    "Numero de contenedor": 119,
+    "Asignacion Bulbos": 85094,
+    "Numero de contenedor": 120,
     "Semana Llegada": 202804,
     "Finca llegada": "El Recuerdo",
     "Canastillas": 284
@@ -19048,7 +19454,7 @@
     "CALIBRES": "14-16",
     "Crops": 2026,
     "Asignacion Bulbos": 135662,
-    "Numero de contenedor": 120,
+    "Numero de contenedor": 121,
     "Semana Llegada": 202804,
     "Finca llegada": "El Recuerdo",
     "Canastillas": 453
@@ -19062,7 +19468,7 @@
     "CALIBRES": "14-16",
     "Crops": 2026,
     "Asignacion Bulbos": 4016,
-    "Numero de contenedor": 120,
+    "Numero de contenedor": 121,
     "Semana Llegada": 202804,
     "Finca llegada": "El Recuerdo",
     "Canastillas": 14
@@ -19076,7 +19482,7 @@
     "CALIBRES": "14-16",
     "Crops": 2026,
     "Asignacion Bulbos": 10153,
-    "Numero de contenedor": 120,
+    "Numero de contenedor": 121,
     "Semana Llegada": 202804,
     "Finca llegada": "El Recuerdo",
     "Canastillas": 34
@@ -19090,7 +19496,7 @@
     "CALIBRES": "14-16",
     "Crops": 2026,
     "Asignacion Bulbos": 4016,
-    "Numero de contenedor": 120,
+    "Numero de contenedor": 121,
     "Semana Llegada": 202804,
     "Finca llegada": "El Recuerdo",
     "Canastillas": 14
@@ -19104,7 +19510,7 @@
     "CALIBRES": "14-16",
     "Crops": 2026,
     "Asignacion Bulbos": 33265,
-    "Numero de contenedor": 120,
+    "Numero de contenedor": 121,
     "Semana Llegada": 202804,
     "Finca llegada": "El Recuerdo",
     "Canastillas": 111
@@ -19118,7 +19524,7 @@
     "CALIBRES": "14-16",
     "Crops": 2026,
     "Asignacion Bulbos": 20920,
-    "Numero de contenedor": 120,
+    "Numero de contenedor": 121,
     "Semana Llegada": 202804,
     "Finca llegada": "El Recuerdo",
     "Canastillas": 70
@@ -19132,7 +19538,7 @@
     "CALIBRES": "14-16",
     "Crops": 2026,
     "Asignacion Bulbos": 2097,
-    "Numero de contenedor": 120,
+    "Numero de contenedor": 121,
     "Semana Llegada": 202804,
     "Finca llegada": "El Recuerdo",
     "Canastillas": 7
@@ -19146,7 +19552,7 @@
     "CALIBRES": "18-20",
     "Crops": 2026,
     "Asignacion Bulbos": 38025,
-    "Numero de contenedor": 120,
+    "Numero de contenedor": 121,
     "Semana Llegada": 202804,
     "Finca llegada": "El Recuerdo",
     "Canastillas": 254
@@ -19160,7 +19566,7 @@
     "CALIBRES": "14-16",
     "Crops": 2026,
     "Asignacion Bulbos": 52160,
-    "Numero de contenedor": 121,
+    "Numero de contenedor": 122,
     "Semana Llegada": 202804,
     "Finca llegada": "El Recuerdo",
     "Canastillas": 174
@@ -19174,7 +19580,7 @@
     "CALIBRES": "14-16",
     "Crops": 2026,
     "Asignacion Bulbos": 100000,
-    "Numero de contenedor": 121,
+    "Numero de contenedor": 122,
     "Semana Llegada": 202804,
     "Finca llegada": "El Recuerdo",
     "Canastillas": 334
@@ -19188,7 +19594,7 @@
     "CALIBRES": "14-16",
     "Crops": 2026,
     "Asignacion Bulbos": 97006,
-    "Numero de contenedor": 121,
+    "Numero de contenedor": 122,
     "Semana Llegada": 202804,
     "Finca llegada": "El Recuerdo",
     "Canastillas": 324
@@ -19202,7 +19608,7 @@
     "CALIBRES": "14-16",
     "Crops": 2026,
     "Asignacion Bulbos": 49091,
-    "Numero de contenedor": 122,
+    "Numero de contenedor": 123,
     "Semana Llegada": 202804,
     "Finca llegada": "El Recuerdo",
     "Canastillas": 164
@@ -19216,7 +19622,7 @@
     "CALIBRES": "14-16",
     "Crops": 2026,
     "Asignacion Bulbos": 25743,
-    "Numero de contenedor": 122,
+    "Numero de contenedor": 123,
     "Semana Llegada": 202804,
     "Finca llegada": "El Recuerdo",
     "Canastillas": 86
@@ -19229,11 +19635,11 @@
     "PROVEEDOR": "ONN",
     "CALIBRES": "14-16",
     "Crops": 2026,
-    "Asignacion Bulbos": 138831,
-    "Numero de contenedor": 122,
+    "Asignacion Bulbos": 142729,
+    "Numero de contenedor": 123,
     "Semana Llegada": 202804,
     "Finca llegada": "El Recuerdo",
-    "Canastillas": 463
+    "Canastillas": 476
   },
   {
     "LIRIO": "LILY/LILIUM L.A.",
@@ -19243,11 +19649,11 @@
     "PROVEEDOR": "VDB",
     "CALIBRES": "14-16",
     "Crops": 2026,
-    "Asignacion Bulbos": 3596,
-    "Numero de contenedor": 122,
+    "Asignacion Bulbos": 599,
+    "Numero de contenedor": 123,
     "Semana Llegada": 202804,
     "Finca llegada": "El Recuerdo",
-    "Canastillas": 12
+    "Canastillas": 2
   },
   {
     "LIRIO": "LILY/LILIUM L.A.",
@@ -19257,11 +19663,11 @@
     "PROVEEDOR": "VDB",
     "CALIBRES": "14-16",
     "Crops": 2026,
-    "Asignacion Bulbos": 71311,
-    "Numero de contenedor": 122,
+    "Asignacion Bulbos": 74307,
+    "Numero de contenedor": 123,
     "Semana Llegada": 202804,
     "Finca llegada": "El Recuerdo",
-    "Canastillas": 238
+    "Canastillas": 248
   },
   {
     "LIRIO": "LILY/LILIUM L.A.",
@@ -19272,7 +19678,7 @@
     "CALIBRES": "14-16",
     "Crops": 2026,
     "Asignacion Bulbos": 21900,
-    "Numero de contenedor": 123,
+    "Numero de contenedor": 124,
     "Semana Llegada": 202804,
     "Finca llegada": "El Recuerdo",
     "Canastillas": 73
@@ -19286,7 +19692,7 @@
     "CALIBRES": "14-16",
     "Crops": 2026,
     "Asignacion Bulbos": 53100,
-    "Numero de contenedor": 123,
+    "Numero de contenedor": 124,
     "Semana Llegada": 202804,
     "Finca llegada": "El Recuerdo",
     "Canastillas": 177
@@ -19517,20 +19923,6 @@
   },
   {
     "LIRIO": "LILY/LILIUM L.A.",
-    "Semana Siembra": 202805,
-    "Grupo Color": "Pink",
-    "VARIEDAD": "BRINDISI",
-    "PROVEEDOR": "ONN",
-    "CALIBRES": "14-16",
-    "Crops": 2026,
-    "Asignacion Bulbos": 315000,
-    "Numero de contenedor": 124,
-    "Semana Llegada": 202805,
-    "Finca llegada": "El Recuerdo",
-    "Canastillas": 1050
-  },
-  {
-    "LIRIO": "LILY/LILIUM L.A.",
     "Semana Siembra": 202806,
     "Grupo Color": "Bicolor Pink",
     "VARIEDAD": "SWEET SUGAR",
@@ -19747,11 +20139,11 @@
     "PROVEEDOR": "ONN",
     "CALIBRES": "14-16",
     "Crops": 2026,
-    "Asignacion Bulbos": 45000,
+    "Asignacion Bulbos": 47700,
     "Numero de contenedor": 128,
     "Semana Llegada": 202805,
     "Finca llegada": "El Recuerdo",
-    "Canastillas": 150
+    "Canastillas": 159
   },
   {
     "LIRIO": "LILY/LILIUM ORIENTAL",

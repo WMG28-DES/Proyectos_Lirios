@@ -37,4 +37,20 @@ export class ApiService {
     body.append('file', file);
     return this.http.post<any>(`${this.base}/insumos/${encodeURIComponent(filename)}`, body);
   }
+
+  kpis(filtros: {
+    flor?: string;
+    color?: string;
+    finca?: string;
+    semana_desde?: number;
+    semana_hasta?: number;
+  } = {}) {
+    const params: Record<string, string> = {};
+    if (filtros.flor) params['flor'] = filtros.flor;
+    if (filtros.color) params['color'] = filtros.color;
+    if (filtros.finca) params['finca'] = filtros.finca;
+    if (filtros.semana_desde != null) params['semana_desde'] = String(filtros.semana_desde);
+    if (filtros.semana_hasta != null) params['semana_hasta'] = String(filtros.semana_hasta);
+    return this.http.get<any>(`${this.base}/kpis`, { params });
+  }
 }
