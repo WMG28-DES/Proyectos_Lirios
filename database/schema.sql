@@ -246,3 +246,11 @@ JOIN (
     FROM container_line GROUP BY container_id, supplier_name
 ) provider_totals ON provider_totals.container_id = c.container_id
 GROUP BY c.container_id, c.container_number, c.arrival_week_id, c.destination_farm;
+
+-- Persistent audit trail shown in the welcome screen.
+CREATE TABLE IF NOT EXISTS app_change_log (
+    change_id INTEGER PRIMARY KEY,
+    changed_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    category TEXT NOT NULL,
+    description TEXT NOT NULL
+);

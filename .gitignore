@@ -1,0 +1,4 @@
+backend/.venv/
+backend/uploads/
+backend/**/__pycache__/
+*.py[cod]
