@@ -109,6 +109,13 @@ def plan_run(body: RunRequest):
     _save("siembras", result.siembras)
     _save("floracion", result.floracion)
     STATE["alerts"] = load_alerts + result.alerts
+    try:  # persistir en SQLite para que dashboard y reportes lean el plan real
+        from plan_store import save_plan
+        from aliases import DB_PATH
+        save_plan(result.siembras, inputs, DB_PATH,
+                  "Reprogramación con empalme" if body.semana_corte else "Programación de siembras", body.semana_corte)
+    except Exception as exc:
+        STATE["alerts"].append({"nivel": "warning", "insumo": "Base de datos", "mensaje": f"No se pudo guardar el plan en la base: {exc}", "detalle": ""})
 
     total_contenedores = 0
     try:
