@@ -139,7 +139,7 @@ class PlantingPlanner:
         self.inputs = inputs
         self.alerts: list[dict] = []
         self.cal = Calendar(inputs["calendario"])
-        self.curves = CurveBook(inputs["curvas"], inputs.get("tipo_curva"), crop=crop)
+        self.curves = CurveBook(inputs["curvas"], inputs.get("tipo_curva"), crop=crop, aliases=inputs.get("variety_alias"))
         if not self.curves.tipo_disponible:
             self._alert("alerta", "tipo_curva", "Falta la tabla Tipo de curva x semana de siembra",
                         "Todas las siembras usan la curva ESTANDAR (R6).")
@@ -209,11 +209,24 @@ class PlantingPlanner:
         if sin_oferta:
             self._alert("alerta", "asignacion", "Colores con requerimiento pero sin bulbos asignados",
                         "; ".join(sin_oferta))
-        sin_curva = sorted({l.variedad for lst in self.lots.values() for l in lst
-                            if not self.curves.variedad_tiene_curva(l.variedad)})
-        if sin_curva:
-            self._alert("alerta", "curvas", f"{len(sin_curva)} variedades sin curva: se usa la curva promedio de la flor",
-                        ", ".join(sin_curva))
+        pares: dict[tuple[str, str], float] = defaultdict(float)
+        for lst in self.lots.values():
+            for l in lst:
+                pares[(l.lirio, l.variedad)] += l.saldo
+        por_tipo: dict[str, list[str]] = defaultdict(list)
+        for (flor, var), bulbos in pares.items():
+            if bulbos > 0:
+                por_tipo[self.curves.cobertura(flor, var)].append(var)
+        if por_tipo["ALIAS"]:
+            self._alert("info", "curvas", f"{len(por_tipo['ALIAS'])} variedades usan la curva de una variedad equivalente",
+                        ", ".join(sorted(set(por_tipo["ALIAS"]))))
+        sin = sorted(set(por_tipo["FAMILIA"] + por_tipo["PROMEDIO"] + por_tipo["OTRA_FLOR"]))
+        if sin:
+            self._alert("alerta", "curvas",
+                        f"{len(sin)} variedades sin curva ni equivalencia: se usa la curva promedio de su familia o de la flor",
+                        ", ".join(sin))
+        for fl, va, tg in self.curves.aliases_ignoradas:
+            self._alert("alerta", "curvas", f"Equivalencia ignorada: {va} apunta a {tg}, que no tiene curva", fl)
 
     # ------------------------------------------------------------------ curva + fecha
     def _schedule(self, finca: str, flor: str, variedad: str, target_week: int):
@@ -361,7 +374,7 @@ class PlantingPlanner:
                     for w, t in proj.items():
                         P[w] += t * bulbos
                         tallos += t * bulbos
-                    reglas = [r for r in curve.reglas if r in ("R6", "R8", "OTRA_FINCA", "SIN_CURVA")]
+                    reglas = [r for r in curve.reglas if r in ("R6", "R8", "ALIAS", "FAMILIA", "OTRA_FINCA", "SIN_CURVA")]
                     tipo, _ = self.curves.tipo_curva(flor, pweek)
                     rows.append({
                         "LIRIO": lot.lirio, "Fecha Siembra": plant.isoformat(), "Semana Siembra": pweek,

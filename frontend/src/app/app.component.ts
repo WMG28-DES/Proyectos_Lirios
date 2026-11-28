@@ -42,7 +42,11 @@ export class AppComponent implements OnInit {
       '/maestros/basket-capacity': 'Maestros > Canastillas por calibre',
       '/maestros/bulbs-per-bed': 'Maestros > Bulbos por cama',
       '/maestros/farm-priorities': 'Maestros > Orden de fincas',
+      '/maestros/equivalencias-curva': 'Maestros > Equivalencias de curva',
+      '/procesos/programacion': 'Procesos > Programación de siembras',
+      '/procesos/reprogramacion': 'Procesos > Reprogramación con empalme',
       '/reportes/dashboard': 'Reportes > Validación de KPIs',
+      '/reportes/programa-siembra': 'Reportes > Programa de siembra',
     };
     this.breadcrumb = labels[url.split('?')[0]] ?? 'Maestros';
   }

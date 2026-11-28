@@ -50,8 +50,21 @@ class Curve:
         return int(self.d_inic)
 
 
+def family_key(variedad: str) -> str:
+    """Prefijo que agrupa variedades hermanas: primeras 6 letras de la primera palabra."""
+    first = norm(variedad).split(" ")[0] if norm(variedad) else ""
+    return first[:6]
+
+
+def _average_curve(g: pd.DataFrame, label: str) -> "Curve":
+    pcts = g[DAY_COLS].mean().to_numpy(dtype=float)
+    pcts = pcts / pcts.sum() if pcts.sum() > 0 else pcts
+    return Curve(d_inic=int(round(g["D. INIC."].mean())), pcts=pcts, aprov=float(g["% APROV"].mean()), label=label)
+
+
 class CurveBook:
-    def __init__(self, curvas: pd.DataFrame, tipo_curva: pd.DataFrame | None, crop: int = 2026):
+    def __init__(self, curvas: pd.DataFrame, tipo_curva: pd.DataFrame | None, crop: int = 2026,
+                 aliases: dict[tuple[str, str], str] | None = None):
         df = curvas.copy()
         df.columns = [str(c).strip() for c in df.columns]
         df["_finca"] = df["Finca"].map(norm)
@@ -80,6 +93,30 @@ class CurveBook:
             )
         self.fincas = set(df["_finca"])
         self.variedades = set(df["_var"])
+        self._flor_var = set(zip(df["_flor"], df["_var"]))  # (flor, variedad) que tienen curva propia
+
+        # Familias de variedades por prefijo del nombre (ROSELILY / ROSELILIE -> "ROSELI", LUCKY -> "LUCKY")
+        est_all = df[df["_per"] == ESTANDAR].copy()
+        est_all["_fam"] = est_all["_var"].map(family_key)
+        self._fam_flor: dict[tuple[str, str], Curve] = {}
+        self._fam_any: dict[str, Curve] = {}
+        for (flor, fam), g in est_all.groupby(["_flor", "_fam"]):
+            if g["_var"].nunique() >= 2:
+                self._fam_flor[(flor, fam)] = _average_curve(g, f"FAMILIA {fam}* ({flor})")
+        for fam, g in est_all.groupby("_fam"):
+            if g["_var"].nunique() >= 2:
+                self._fam_any[fam] = _average_curve(g, f"FAMILIA {fam}*")
+
+        # Equivalencias explícitas (flor, variedad) -> variedad cuya curva se usa; se ignoran las que apuntan a una
+        # variedad sin curva (el maestro ya lo valida, esto es solo una red de seguridad).
+        self.aliases: dict[tuple[str, str], str] = {}
+        self.aliases_ignoradas: list[tuple[str, str, str]] = []
+        for (fl, va), target in (aliases or {}).items():
+            fl, va, target = norm(fl), norm(va), norm(target)
+            if target in self.variedades:
+                self.aliases[(fl, va)] = target
+            else:
+                self.aliases_ignoradas.append((fl, va, target))
 
         # Curva promedio por flor (respaldo cuando la variedad no tiene curva)
         self._flor_avg: dict[str, Curve] = {}
@@ -121,34 +158,72 @@ class CurveBook:
         tipo = self._tipo.get((norm(flor), int(semana_siembra)))
         return (tipo, True) if tipo else (ESTANDAR, False)
 
-    def resolve(self, finca: str, flor: str, variedad: str, semana_siembra: int) -> Curve:
-        tipo, tipo_ok = self.tipo_curva(flor, semana_siembra)
-        f, v = norm(finca), norm(variedad)
-        reglas: list[str] = [] if tipo_ok else ["TIPO_NO_DEFINIDO"]
-
+    def _chain(self, f: str, v: str, tipo: str, tipo_ok: bool):
+        """Cadena de búsqueda para una variedad con curva: finca (R6) -> General (R8) -> otra finca. Devuelve (curva, reglas)."""
         candidatos = []
         if f in self.fincas:
             candidatos += [((f, v, tipo), []), ((f, v, ESTANDAR), ["R6"])]
         # R8: finca sin curvas (o sin curva para la variedad) -> General
         candidatos += [((GENERAL, v, tipo), ["R8"]), ((GENERAL, v, ESTANDAR), ["R8", "R6"])]
-
         for key, extra in candidatos:
             c = self._by_key.get(key)
             if c is not None:
                 if tipo == ESTANDAR and "R6" not in extra and not tipo_ok:
                     extra = extra + ["R6"]
-                return Curve(c.d_inic, c.pcts, c.aprov, c.label, reglas + extra)
-
+                return c, extra
         # Supuesto: la variedad existe en otra finca (ej. KAVERI solo en Malajin)
         for per, extra in ((tipo, ["OTRA_FINCA"]), (ESTANDAR, ["OTRA_FINCA", "R6"])):
             c = self._by_var.get((v, per))
             if c is not None:
-                return Curve(c.d_inic, c.pcts, c.aprov, c.label, reglas + extra)
+                return c, extra
+        return None, []
 
-        avg = self._flor_avg.get(norm(flor))
+    def alias_de(self, flor: str, variedad: str) -> str | None:
+        """Variedad cuya curva se usa en lugar de la propia, solo si la variedad no tiene curva en esa flor."""
+        fl, v = norm(flor), norm(variedad)
+        if (fl, v) in self._flor_var:
+            return None
+        return self.aliases.get((fl, v))
+
+    def resolve(self, finca: str, flor: str, variedad: str, semana_siembra: int) -> Curve:
+        """Orden: curva propia -> equivalencia explícita -> misma variedad en otra flor/finca -> familia -> promedio de la flor."""
+        tipo, tipo_ok = self.tipo_curva(flor, semana_siembra)
+        f, v, fl = norm(finca), norm(variedad), norm(flor)
+        reglas: list[str] = [] if tipo_ok else ["TIPO_NO_DEFINIDO"]
+
+        target = self.alias_de(flor, variedad)
+        if target:
+            c, extra = self._chain(f, target, tipo, tipo_ok)
+            if c is not None:
+                return Curve(c.d_inic, c.pcts, c.aprov, c.label, reglas + extra + ["ALIAS"])
+
+        c, extra = self._chain(f, v, tipo, tipo_ok)
+        if c is not None:
+            return Curve(c.d_inic, c.pcts, c.aprov, c.label, reglas + extra)
+
+        fam = family_key(v)
+        c = self._fam_flor.get((fl, fam)) or self._fam_any.get(fam)
+        if c is not None:
+            return Curve(c.d_inic, c.pcts, c.aprov, c.label, reglas + ["FAMILIA", "R6"])
+
+        avg = self._flor_avg.get(fl)
         if avg is None:
             raise KeyError(f"No hay curva para {flor} / {variedad}")
         return Curve(avg.d_inic, avg.pcts, avg.aprov, avg.label, reglas + ["SIN_CURVA", "R6", "R8"])
 
     def variedad_tiene_curva(self, variedad: str) -> bool:
         return norm(variedad) in self.variedades
+
+    def cobertura(self, flor: str, variedad: str) -> str:
+        """Cómo se resuelve la curva de un par (flor, variedad): EXACTA, ALIAS, OTRA_FLOR, FAMILIA o PROMEDIO."""
+        fl, v = norm(flor), norm(variedad)
+        if (fl, v) in self._flor_var:
+            return "EXACTA"
+        if (fl, v) in self.aliases:
+            return "ALIAS"
+        if v in self.variedades:
+            return "OTRA_FLOR"
+        fam = family_key(v)
+        if (fl, fam) in self._fam_flor or fam in self._fam_any:
+            return "FAMILIA"
+        return "PROMEDIO"

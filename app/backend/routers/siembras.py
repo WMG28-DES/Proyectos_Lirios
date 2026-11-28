@@ -36,6 +36,8 @@ def _load_inputs():
     except ImportError:
         from dev_inputs import load_inputs
     data, alerts = load_inputs()
+    from aliases import load_aliases
+    data["variety_alias"] = load_aliases()  # equivalencias de curva editadas en Maestros
     return data, alerts
 
 
@@ -92,6 +94,9 @@ def _records(df: pd.DataFrame | None) -> list[dict]:
 # ----------------------------------------------------------------------------- rutas
 @router.post("/plan/run")
 def plan_run(body: RunRequest):
+    corte = body.semana_corte
+    if corte is not None and not (200001 <= corte <= 209953 and 1 <= corte % 100 <= 53):
+        raise HTTPException(422, "La semana de corte debe tener el formato AAAASS (por ejemplo 202726), con semana entre 01 y 53.")
     inputs, load_alerts = _load_inputs()
     existing = _get("siembras") if body.semana_corte else None
     if body.semana_corte and existing is None:
@@ -155,6 +160,38 @@ def get_siembras_excel():
         media_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
         headers={"Content-Disposition": 'attachment; filename="Programa Siembra.xlsx"'},
     )
+
+
+@router.get("/plan/curvas/variedades")
+def get_variedades_con_curva():
+    """Variedades que tienen curva de cosecha: opciones válidas como destino de una equivalencia."""
+    from curves import CurveBook
+
+    inputs, _ = _load_inputs()
+    return sorted(CurveBook(inputs["curvas"], inputs.get("tipo_curva")).variedades)
+
+
+@router.get("/plan/curvas/pendientes")
+def get_curvas_pendientes():
+    """Variedades con bulbos asignados que no tienen curva propia ni equivalencia, con una sugerencia por parecido de nombre."""
+    from aliases import suggest
+    from curves import CurveBook
+
+    inputs, _ = _load_inputs()
+    book = CurveBook(inputs["curvas"], inputs.get("tipo_curva"), aliases=inputs.get("variety_alias"))
+    conocidas = sorted(book.variedades)
+    g = inputs["asignacion"].groupby(["LIRIO", "VARIEDAD"])["Asignacion Bulbos"].sum().reset_index()
+    out = []
+    for flor, variedad, bulbos in zip(g["LIRIO"], g["VARIEDAD"], g["Asignacion Bulbos"]):
+        cobertura = book.cobertura(flor, variedad)
+        if cobertura in ("EXACTA", "ALIAS") or bulbos <= 0:
+            continue
+        s = suggest(variedad, conocidas)
+        out.append({
+            "flor": flor, "variedad": variedad, "bulbos": int(bulbos), "cobertura": cobertura,
+            "sugerencia": s[0] if s else None, "similitud": round(s[1], 2) if s else None,
+        })
+    return sorted(out, key=lambda r: -r["bulbos"])
 
 
 @router.get("/plan/alertas-siembra")

@@ -38,6 +38,11 @@ MASTER_CONFIG: dict[str, dict[str, Any]] = {
         "table": "bulbs_per_bed", "key": "flower_name",
         "columns": ("flower_name", "bulbs_per_bed"), "numeric": ("bulbs_per_bed",),
     },
+    "variety-curve-alias": {
+        "table": "variety_curve_alias", "key": "variety_name",
+        "key_fields": ("flower_name", "variety_name"),
+        "columns": ("flower_name", "variety_name", "curve_variety_name"),
+    },
     "farm-priorities": {
         "table": "farm_priority", "key": "flower_name",
         "key_fields": ("flower_name", "farm_name"),
@@ -124,21 +129,43 @@ def get_alerts() -> list[dict[str, Any]]:
                 "message": f"Falta tipo de curva para {missing_curve} combinaciones de flor/semana con disponibilidad de siembra.",
             })
 
-        varieties_without_curve = connection.execute(
-            """SELECT COUNT(*) FROM (
-                   SELECT DISTINCT a.flower_name, a.variety_name
-                   FROM bulb_allocation a
-                   WHERE NOT EXISTS (
+        # Pares (flor, variedad) con bulbos > 0 sin curva propia ni equivalencia configurada.
+        # COMPETITION / DUCATI (0 bulbos) no alertan: no hay nada que sembrar.
+        pending = connection.execute(
+            """SELECT a.flower_name, a.variety_name, SUM(a.assigned_bulbs) AS bulbs
+               FROM bulb_allocation a
+               WHERE NOT EXISTS (
                        SELECT 1 FROM harvest_curve c
-                       WHERE c.flower_name = a.flower_name
-                         AND c.variety_name = a.variety_name
-                   )
-               )"""
-        ).fetchone()[0]
-        if varieties_without_curve:
+                       WHERE c.flower_name = a.flower_name AND c.variety_name = a.variety_name)
+                 AND NOT EXISTS (
+                       SELECT 1 FROM variety_curve_alias v
+                       WHERE v.flower_name = a.flower_name AND v.variety_name = a.variety_name)
+               GROUP BY a.flower_name, a.variety_name
+               HAVING SUM(a.assigned_bulbs) > 0
+               ORDER BY bulbs DESC"""
+        ).fetchall()
+        if pending:
+            names = ", ".join(row["variety_name"] for row in pending[:12]) + (" ..." if len(pending) > 12 else "")
+            total = sum(row["bulbs"] for row in pending)
             alerts.append({
-                "severity": "error", "code": "MISSING_HARVEST_CURVE",
+                "severity": "warning", "code": "MISSING_HARVEST_CURVE",
                 "source": "Curvas.xlsx",
-                "message": f"{varieties_without_curve} variedades con bulbos asignados no tienen curvas configuradas.",
+                "message": (f"{len(pending)} variedades con bulbos asignados no tienen curva ni equivalencia "
+                            f"({total:,} bulbos): {names}. Se usa la curva promedio de su familia o de la flor; "
+                            "defina una equivalencia en Maestros > Equivalencias de curva."),
+            })
+        applied = connection.execute(
+            """SELECT COUNT(*) FROM variety_curve_alias v
+               WHERE EXISTS (SELECT 1 FROM bulb_allocation a
+                             WHERE a.flower_name = v.flower_name AND a.variety_name = v.variety_name
+                               AND a.assigned_bulbs > 0)
+                 AND NOT EXISTS (SELECT 1 FROM harvest_curve c
+                                 WHERE c.flower_name = v.flower_name AND c.variety_name = v.variety_name)"""
+        ).fetchone()[0]
+        if applied:
+            alerts.append({
+                "severity": "info", "code": "CURVE_ALIAS_APPLIED",
+                "source": "Equivalencias de curva",
+                "message": f"{applied} variedades usan la curva de una variedad equivalente (ver Maestros > Equivalencias de curva).",
             })
     return alerts

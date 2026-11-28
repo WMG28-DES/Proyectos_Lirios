@@ -1,15 +1,9 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { AgGridAngular } from 'ag-grid-angular';
-import {
-  CellClickedEvent,
-  ClientSideRowModelModule,
-  ColDef,
-  CommunityFeaturesModule,
-  ModuleRegistry,
-  themeQuartz,
-} from 'ag-grid-community';
+import { CellClickedEvent, ColDef, themeQuartz } from 'ag-grid-community';
 
-ModuleRegistry.registerModules([ClientSideRowModelModule, CommunityFeaturesModule]);
+// Con el paquete completo `ag-grid-community` no se registran módulos: hacerlo provoca
+// «You are mixing modules» y la rejilla no dibuja las filas.
 
 @Component({
   selector: 'app-table',
@@ -20,6 +14,7 @@ ModuleRegistry.registerModules([ClientSideRowModelModule, CommunityFeaturesModul
       [rowData]="rows"
       [columnDefs]="columnDefs"
       [defaultColDef]="defaultColDef"
+      domLayout="autoHeight"
       [pagination]="true"
       [paginationPageSize]="10"
       [paginationPageSizeSelector]="[10, 25, 50]"
@@ -31,6 +26,8 @@ ModuleRegistry.registerModules([ClientSideRowModelModule, CommunityFeaturesModul
 export class AppTableComponent {
   @Input() rows: any[] = [];
   @Input() columns: string[] = [];
+  /** Opcional: definiciones de columna propias (formatos de fecha/número). Si se pasa, reemplaza a `columns`. */
+  @Input() colDefs: ColDef[] | null = null;
   @Input() actions = false;
   @Input() canEdit = true;
   @Output() editRow = new EventEmitter<any>();
@@ -46,6 +43,7 @@ export class AppTableComponent {
   readonly defaultColDef: ColDef = { sortable: true, filter: true, resizable: true, flex: 1, minWidth: 130 };
 
   get columnDefs(): ColDef[] {
+    if (this.colDefs) return this.colDefs;
     const data: ColDef[] = this.columns.map((field) => ({
       field,
       headerName: this.label(field),
