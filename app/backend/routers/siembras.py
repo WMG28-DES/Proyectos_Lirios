@@ -15,7 +15,7 @@ import math
 from datetime import datetime
 
 import pandas as pd
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, HTTPException, Response
 from pydantic import BaseModel
 
 from planting import run_plan
@@ -140,6 +140,21 @@ def get_siembras():
 @router.get("/plan/floracion")
 def get_floracion():
     return _records(_get("floracion"))
+
+
+@router.get("/plan/siembras/excel")
+def get_siembras_excel():
+    """Descarga el programa de siembra con la estructura de la plantilla «Programa Siembra.xlsx»."""
+    siembras = _get("siembras")
+    if siembras is None or not len(siembras):
+        raise HTTPException(404, "Aún no hay programa de siembras. Ejecute primero la programación.")
+    from siembra_excel import siembras_to_excel
+    data = siembras_to_excel(siembras, _get("floracion"))
+    return Response(
+        content=data,
+        media_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        headers={"Content-Disposition": 'attachment; filename="Programa Siembra.xlsx"'},
+    )
 
 
 @router.get("/plan/alertas-siembra")

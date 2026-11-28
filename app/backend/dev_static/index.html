@@ -44,6 +44,7 @@
     <div><label>Semana de corte (empalme)</label><input id="corte" type="number" placeholder="Vacío = plan nuevo (ej. 202720)"></div>
     <button id="run">Programar siembras</button>
     <button class="out" id="reload">Recargar</button>
+    <button class="out" id="excel">Exportar Excel</button>
     <div><label>Flor</label><select id="fFlor"><option value="">Todas</option></select></div>
     <div><label>Finca</label><select id="fFinca"><option value="">Todas</option></select></div>
     <div><label>Color</label><select id="fColor"><option value="">Todos</option></select></div>
@@ -130,6 +131,15 @@ $("run").onclick = async () => {
     msg(`Exitoso. ${fmt(r.total_siembras)} siembras, cumplimiento ${r.cumplimiento_pct} %` + (corte ? ` (empalme desde la semana ${corte})` : ""), "ok");
   } catch (e) { msg("Error: " + e.message, "err"); }
   $("run").disabled = false;
+};
+$("excel").onclick = async () => {
+  try {
+    const r = await fetch("/api/plan/siembras/excel");
+    if (!r.ok) throw new Error((await r.json()).detail || r.statusText);
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(await r.blob()); a.download = "Programa Siembra.xlsx"; a.click();
+    msg("Exitoso. Se descargó «Programa Siembra.xlsx».", "ok");
+  } catch (e) { msg("Error: " + e.message, "err"); }
 };
 $("reload").onclick = () => load().catch(e => msg("Error: " + e.message, "err"));
 ["fFlor","fFinca","fColor"].forEach(id => $(id).onchange = render);

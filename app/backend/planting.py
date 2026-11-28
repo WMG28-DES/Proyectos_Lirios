@@ -270,75 +270,18 @@ class PlantingPlanner:
                 row["Congelada"] = True
                 rows.append(row)
 
-        # ---- programación nueva
-        for (flor, color), dem in sorted(self.demand.items()):
-            lots = self.lots.get((flor, color), [])
-            fincas = self.fincas_flor.get(flor, [])
-            bxc = self.bxc.get(flor)
-            if not lots or not fincas or not bxc:
-                continue
-            P = projected[(flor, color)]
-            for W in sorted(dem):
-                D = dem[W]
-                tol = max(50.0, 0.005 * D)
-                guard = 0
-                while D - P[W] > tol and guard < 200:
-                    guard += 1
-                    lot = next((l for l in lots if l.saldo >= 1), None)
-                    if lot is None:
-                        deficits.append(f"{self.color_label[(flor, color)]} ({flor}) sem {W}: sin bulbos")
-                        break
-                    placed = False
-                    for finca in fincas:
-                        # elegir la fecha hábil que minimiza el error local vs requerimiento
-                        best = None
-                        need = D - P[W]
-                        for plant, pweek, curve in self._candidates(finca, flor, lot.variedad, W):
-                            if semana_corte and pweek <= int(semana_corte):
-                                continue
-                            cap_key = (flor, norm(finca), pweek)
-                            cap = self.camas.get(cap_key, 0.0)
-                            if cap <= 0.01:
-                                continue
-                            proj = self._projection(plant, curve)
-                            per_bulb_W = proj.get(W, 0.0)
-                            if per_bulb_W <= 0:
-                                continue
-                            b = int(math.floor(min(math.ceil(need / per_bulb_W), cap * bxc, lot.saldo)))
-                            if b < 1:
-                                continue
-                            delta = 0.0
-                            for w, t in proj.items():
-                                gap = dem.get(w, 0.0) - P[w]
-                                delta += abs(gap - t * b) - abs(gap)
-                            score = delta / (t_total if (t_total := sum(proj.values()) * b) else 1)
-                            if best is None or score < best[0]:
-                                best = (score, plant, pweek, curve, cap_key, cap, proj, b)
-                        if best is None:
-                            continue
-                        _, plant, pweek, curve, cap_key, cap, proj, bulbos = best
-                        camas = bulbos / bxc
-                        self.camas[cap_key] = cap - camas
-                        lot.saldo -= bulbos
-                        tallos = 0.0
-                        for w, t in proj.items():
-                            P[w] += t * bulbos
-                            tallos += t * bulbos
-                        reglas = [r for r in curve.reglas if r in ("R6", "R8", "OTRA_FINCA", "SIN_CURVA")]
-                        tipo, _ = self.curves.tipo_curva(flor, pweek)
-                        rows.append({
-                            "LIRIO": lot.lirio, "Fecha Siembra": plant.isoformat(), "Semana Siembra": pweek,
-                            "Grupo Color": lot.grupo_color, "VARIEDAD": lot.variedad, "PROVEEDOR": lot.proveedor,
-                            "CALIBRES": lot.calibre, "Crops": lot.crop, "Asignacion Bulbos": bulbos,
-                            "Finca": finca, "Camas": round(camas, 2), "Tipo Curva": tipo,
-                            "Curva Usada": curve.label + (f" ({','.join(reglas)})" if reglas else ""),
-                            "Semana Objetivo": W, "Tallos Proyectados": round(tallos), "Congelada": False,
-                        })
-                        placed = True
-                        break
-                    if not placed:
-                        deficits.append(f"{self.color_label[(flor, color)]} ({flor}) sem {W}: sin camas disponibles")
-                        break
+        # ---- programación nueva: rellenar, recortar sobrantes y volver a rellenar (3 pasadas)
+        keys = [k for k in sorted(self.demand)
+                if self.lots.get(k) and self.fincas_flor.get(k[0]) and self.bxc.get(k[0])]
+        for _ in range(3):
+            deficits = []
+            for key in keys:
+                deficits += self._fill(key, rows, projected, semana_corte)
+            if not any(self._trim(key, rows, projected) for key in keys):
+                break
+        deficits = []
+        for key in keys:
+            deficits += self._fill(key, rows, projected, semana_corte)
 
         if deficits:
             self._alert("alerta", "programacion", f"{len(deficits)} semanas no se pudieron cubrir completas",
@@ -360,6 +303,105 @@ class PlantingPlanner:
             "semana_corte": semana_corte,
         }
         return PlanResult(siembras, floracion, self.alerts, resumen)
+
+    # ------------------------------------------------------------------ relleno de faltantes
+    def _fill(self, key, rows, projected, semana_corte) -> list[str]:
+        """Siembra en cada semana donde la floración proyectada queda por debajo del requerimiento."""
+        flor, color = key
+        dem, lots, fincas, bxc = self.demand[key], self.lots[key], self.fincas_flor[flor], self.bxc[flor]
+        P = projected[key]
+        deficits: list[str] = []
+        for W in sorted(dem):
+            D = dem[W]
+            tol = max(50.0, 0.005 * D)
+            guard = 0
+            while D - P[W] > tol and guard < 200:
+                guard += 1
+                lot = next((l for l in lots if l.saldo >= 1), None)
+                if lot is None:
+                    deficits.append(f"{self.color_label[key]} ({flor}) sem {W}: sin bulbos")
+                    break
+                placed = False
+                for finca in fincas:
+                    best = None
+                    need = D - P[W]
+                    for plant, pweek, curve in self._candidates(finca, flor, lot.variedad, W):
+                        if semana_corte and pweek <= int(semana_corte):
+                            continue
+                        cap_key = (flor, norm(finca), pweek)
+                        cap = self.camas.get(cap_key, 0.0)
+                        if cap <= 0.01:
+                            continue
+                        proj = self._projection(plant, curve)
+                        per_bulb_W = proj.get(W, 0.0)
+                        if per_bulb_W <= 0:
+                            continue
+                        b = int(math.floor(min(math.ceil(need / per_bulb_W), cap * bxc, lot.saldo)))
+                        if b < 1:
+                            continue
+                        delta = 0.0
+                        for w, t in proj.items():
+                            gap = dem.get(w, 0.0) - P[w]
+                            delta += abs(gap - t * b) - abs(gap)
+                        score = delta / (t_total if (t_total := sum(proj.values()) * b) else 1)
+                        if best is None or score < best[0]:
+                            best = (score, plant, pweek, curve, cap_key, cap, proj, b)
+                    if best is None:
+                        continue
+                    _, plant, pweek, curve, cap_key, cap, proj, bulbos = best
+                    camas = bulbos / bxc
+                    self.camas[cap_key] = cap - camas
+                    lot.saldo -= bulbos
+                    tallos = 0.0
+                    for w, t in proj.items():
+                        P[w] += t * bulbos
+                        tallos += t * bulbos
+                    reglas = [r for r in curve.reglas if r in ("R6", "R8", "OTRA_FINCA", "SIN_CURVA")]
+                    tipo, _ = self.curves.tipo_curva(flor, pweek)
+                    rows.append({
+                        "LIRIO": lot.lirio, "Fecha Siembra": plant.isoformat(), "Semana Siembra": pweek,
+                        "Grupo Color": lot.grupo_color, "VARIEDAD": lot.variedad, "PROVEEDOR": lot.proveedor,
+                        "CALIBRES": lot.calibre, "Crops": lot.crop, "Asignacion Bulbos": bulbos,
+                        "Finca": finca, "Camas": round(camas, 2), "Tipo Curva": tipo,
+                        "Curva Usada": curve.label + (f" ({','.join(reglas)})" if reglas else ""),
+                        "Semana Objetivo": W, "Tallos Proyectados": round(tallos), "Congelada": False,
+                        "_key": key, "_proj": proj, "_lot": lot, "_cap": cap_key,
+                    })
+                    placed = True
+                    break
+                if not placed:
+                    deficits.append(f"{self.color_label[key]} ({flor}) sem {W}: sin camas disponibles")
+                    break
+        return deficits
+
+    def _trim(self, key, rows, projected) -> bool:
+        """Quita bulbos de siembras que producen sobrante, liberando bulbos y camas para semanas con faltante."""
+        flor = key[0]
+        dem, bxc, P = self.demand[key], self.bxc[flor], projected[key]
+        changed = False
+        for row in rows:
+            if row.get("_key") != key or row["Asignacion Bulbos"] < 1:
+                continue
+            proj, b = row["_proj"], row["Asignacion Bulbos"]
+            best_x, best_gain = 0, 1.0  # mejora mínima en tallos de error absoluto
+            for frac in (1.0, 0.75, 0.5, 0.25, 0.1):
+                x = int(b * frac)
+                if x < 1:
+                    continue
+                gain = sum(abs(P[w] - dem.get(w, 0.0)) - abs(P[w] - t * x - dem.get(w, 0.0)) for w, t in proj.items())
+                if gain > best_gain:
+                    best_x, best_gain = x, gain
+            if best_x:
+                for w, t in proj.items():
+                    P[w] -= t * best_x
+                row["Asignacion Bulbos"] = b - best_x
+                row["Camas"] = round((b - best_x) / bxc, 2)
+                row["Tallos Proyectados"] = round(sum(proj.values()) * (b - best_x))
+                row["_lot"].saldo += best_x
+                self.camas[row["_cap"]] += best_x / bxc
+                changed = True
+        rows[:] = [r for r in rows if r.get("_key") != key or r["Asignacion Bulbos"] >= 1]
+        return changed
 
     def _floracion(self, projected) -> pd.DataFrame:
         out = []
