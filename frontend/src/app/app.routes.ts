@@ -6,5 +6,6 @@ export const routes: Routes = [
   { path: 'configuracion/insumos', loadComponent: () => import('./pages/inputs.component').then((m) => m.InputsComponent) },
   { path: 'configuracion/alertas', loadComponent: () => import('./pages/alerts.component').then((m) => m.AlertsComponent) },
   { path: 'maestros/:entity', loadComponent: () => import('./pages/masters.component').then((m) => m.MastersComponent) },
+  { path: 'reportes/dashboard', loadComponent: () => import('./pages/dashboard.component').then((m) => m.DashboardComponent) },
   { path: '**', redirectTo: 'inicio' },
 ];

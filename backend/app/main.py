@@ -11,6 +11,7 @@ from fastapi.responses import Response
 
 from .db import DB_PATH, connect, initialize, record_change, rows_as_dicts
 from .export import EXPORT_TABLES, export_table
+from .kpis import build_kpis
 from .loader import rebuild_database
 from .validators import EXPECTED_HEADERS, MASTER_CONFIG, get_alerts, validate_workbook
 
@@ -122,6 +123,27 @@ def upload_input(filename: str, file: UploadFile = File(...)) -> dict[str, Any]:
 @app.get("/api/alerts")
 def alerts() -> list[dict[str, Any]]:
     return get_alerts()
+
+
+@app.get("/api/kpis")
+def kpis(
+    flor: str | None = None,
+    color: str | None = None,
+    finca: str | None = None,
+    semana_desde: int | None = None,
+    semana_hasta: int | None = None,
+) -> dict[str, Any]:
+    """Tablero de KPIs: cobertura, metas y series longitudinales de planeación."""
+    try:
+        return build_kpis(
+            flor=flor or None,
+            color=color or None,
+            finca=finca or None,
+            semana_desde=semana_desde,
+            semana_hasta=semana_hasta,
+        )
+    except Exception as exc:
+        raise HTTPException(status_code=500, detail=f"No se pudieron calcular los KPIs: {exc}") from exc
 
 
 @app.get("/api/masters")
