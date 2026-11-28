@@ -129,6 +129,22 @@ def list_master_types() -> list[dict[str, Any]]:
     return [{"id": key, "table": value["table"]} for key, value in MASTER_CONFIG.items()]
 
 
+def _check_alias_target(entity: str, payload: dict[str, Any]) -> None:
+    """Equivalencias de curva: la variedad destino debe tener una curva configurada."""
+    if entity != "variety-curve-alias":
+        return
+    target = str(payload.get("curve_variety_name", "")).strip().upper()
+    with connect() as connection:
+        found = connection.execute(
+            "SELECT 1 FROM harvest_curve WHERE UPPER(TRIM(variety_name)) = ? LIMIT 1", (target,)
+        ).fetchone()
+    if not found:
+        raise HTTPException(
+            status_code=422,
+            detail=f"La variedad «{payload.get('curve_variety_name')}» no tiene curva configurada.",
+        )
+
+
 @app.get("/api/masters/{entity}")
 def list_master(entity: str, q: str = "") -> list[dict[str, Any]]:
     config = MASTER_CONFIG.get(entity)
@@ -156,6 +172,7 @@ def create_master(entity: str, payload: dict[str, Any]) -> dict[str, Any]:
     missing = [column for column in columns if payload.get(column) in (None, "")]
     if missing:
         raise HTTPException(status_code=422, detail=f"Campos obligatorios: {', '.join(missing)}")
+    _check_alias_target(entity, payload)
     for column in config.get("numeric", ()):
         try:
             payload[column] = int(payload[column])
@@ -199,6 +216,7 @@ def update_master(entity: str, payload: dict[str, Any]) -> dict[str, Any]:
     key_values = [str(payload.get(field, "")) for field in key_fields]
     if any(not value for value in key_values):
         raise HTTPException(status_code=422, detail=f"Claves obligatorias: {', '.join(key_fields)}")
+    _check_alias_target(entity, payload)
     columns = tuple(column for column in config["columns"] if column not in key_fields)
     if not columns:
         raise HTTPException(status_code=400, detail="Este catálogo no admite edición; elimine y cree el registro.")
@@ -261,3 +279,20 @@ def export(entity: str, format: str = "xlsx") -> Response:
         content=content, media_type=media_type,
         headers={"Content-Disposition": f'attachment; filename="{entity}.{extension}"'},
     )
+
+
+# --- Siembras (Persona B): monta el router de app/backend sin mover archivos -------------------
+import sys  # noqa: E402
+
+_SIEMBRAS_DIR = Path(__file__).resolve().parents[2] / "app" / "backend"
+if str(_SIEMBRAS_DIR) not in sys.path:
+    sys.path.insert(0, str(_SIEMBRAS_DIR))
+try:
+    from routers.siembras import router as siembras_router  # noqa: E402
+
+    app.include_router(siembras_router)
+except Exception as exc:  # noqa: BLE001 - un fallo aquí no debe tumbar el resto de la API
+    import logging
+
+    logging.getLogger("uvicorn.error").warning(
+        "Módulo de siembras NO disponible (%s). Ejecute: pip install -r backend/requirements.txt", exc)

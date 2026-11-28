@@ -254,3 +254,20 @@ CREATE TABLE IF NOT EXISTS app_change_log (
     category TEXT NOT NULL,
     description TEXT NOT NULL
 );
+
+-- Equivalencias de curva: variedad sin curva -> variedad cuya curva se usa (editable en Maestros).
+-- Las semillas solo se insertan si la tabla esta vacia, para que borrar una fila no la reviva.
+CREATE TABLE IF NOT EXISTS variety_curve_alias (
+    flower_name TEXT NOT NULL,
+    variety_name TEXT NOT NULL,
+    curve_variety_name TEXT NOT NULL,
+    PRIMARY KEY(flower_name, variety_name)
+);
+INSERT INTO variety_curve_alias(flower_name, variety_name, curve_variety_name)
+SELECT * FROM (
+    SELECT 'LILY/LILIUM ORIENTAL' AS f, 'KING SOLOMON' AS v, 'KING SALOMON' AS c
+    UNION ALL SELECT 'LILY/LILIUM ORIENTAL DB', 'YOUNIGUE', 'YOUNIQUE'
+    UNION ALL SELECT 'LILY/LILIUM ORIENTAL DB', 'ROSELILY CECILIA', 'ROSELILIE CECILIA'
+    UNION ALL SELECT 'LILY/LILIUM ORIENTAL', 'LUCKY ANGEL', 'LUCKY ANGEL'
+    UNION ALL SELECT 'LILY/LILIUM ORIENTAL', 'LUCKY ONE', 'LUCKY ONE'
+) WHERE NOT EXISTS (SELECT 1 FROM variety_curve_alias);

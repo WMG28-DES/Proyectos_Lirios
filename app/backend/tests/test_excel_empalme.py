@@ -99,3 +99,12 @@ def test_empalme_no_supera_bulbos_asignados(inputs, plan):
     a = inputs["asignacion"].groupby(["VARIEDAD", "PROVEEDOR", "CALIBRES"])["Asignacion Bulbos"].sum()
     u = nuevo.siembras.groupby(["VARIEDAD", "PROVEEDOR", "CALIBRES"])["Asignacion Bulbos"].sum()
     assert (u <= a.reindex(u.index).fillna(0) + 1).all()
+
+
+# ------------------------------------------------------------------ API
+def test_api_rechaza_semana_de_corte_invalida():
+    from fastapi.testclient import TestClient
+    from dev_server_b import app
+    client = TestClient(app)
+    for corte in (999999, 202700, 202754, 12345):
+        assert client.post("/api/plan/run", json={"semana_corte": corte}).status_code == 422

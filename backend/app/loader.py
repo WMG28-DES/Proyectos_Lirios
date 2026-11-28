@@ -50,6 +50,7 @@ def rebuild_database(replacements: dict[str, Path] | None = None) -> dict[str, A
     source_dir = ROOT / "Insumos"
     import sqlite3
     previous_changes: list[tuple[str, str, str]] = []
+    previous_aliases = None  # None = la BD anterior no tenia la tabla de equivalencias
     if DB_PATH.exists():
         old_connection = sqlite3.connect(DB_PATH)
         try:
@@ -59,6 +60,13 @@ def rebuild_database(replacements: dict[str, Path] | None = None) -> dict[str, A
             if has_log:
                 previous_changes = old_connection.execute(
                     "SELECT changed_at, category, description FROM app_change_log ORDER BY change_id"
+                ).fetchall()
+            has_alias = old_connection.execute(
+                "SELECT 1 FROM sqlite_master WHERE type='table' AND name='variety_curve_alias'"
+            ).fetchone()
+            if has_alias:
+                previous_aliases = old_connection.execute(
+                    "SELECT flower_name, variety_name, curve_variety_name FROM variety_curve_alias"
                 ).fetchall()
         finally:
             old_connection.close()
@@ -106,6 +114,12 @@ def rebuild_database(replacements: dict[str, Path] | None = None) -> dict[str, A
                 "INSERT INTO app_change_log(changed_at, category, description) VALUES (?, ?, ?)",
                 previous_changes,
             )
+            if previous_aliases is not None:  # conservar lo que el usuario edito en Maestros
+                connection.execute("DELETE FROM variety_curve_alias")
+                connection.executemany(
+                    "INSERT INTO variety_curve_alias(flower_name, variety_name, curve_variety_name) VALUES (?, ?, ?)",
+                    previous_aliases,
+                )
             connection.commit()
         finally:
             connection.close()

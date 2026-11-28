@@ -10,6 +10,8 @@ from pathlib import Path
 import pandas as pd
 
 INSUMOS_DIR = Path(__file__).resolve().parents[2] / "Insumos"
+# Archivos cargados desde la pantalla «Carga de insumos» (Persona A): tienen prioridad sobre Insumos/
+UPLOADS_DIR = Path(__file__).resolve().parents[2] / "backend" / "uploads"
 
 # insumo -> columnas que lo identifican
 FIRMAS = {
@@ -37,7 +39,8 @@ def load_inputs(folder: Path = INSUMOS_DIR) -> tuple[dict[str, pd.DataFrame], li
     for path in sorted(folder.glob("*.xlsx")):
         if path.name.startswith("~$"):
             continue
-        df = pd.read_excel(path).dropna(how="all")
+        uploaded = UPLOADS_DIR / path.name
+        df = pd.read_excel(uploaded if uploaded.exists() else path).dropna(how="all")
         df.columns = [str(c).strip() for c in df.columns]
         cols = set(df.columns)
         if cols & SALIDAS:
