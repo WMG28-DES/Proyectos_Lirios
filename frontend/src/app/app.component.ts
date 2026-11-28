@@ -47,6 +47,10 @@ export class AppComponent implements OnInit {
       '/procesos/reprogramacion': 'Procesos > Reprogramación con empalme',
       '/reportes/dashboard': 'Reportes > Validación de KPIs',
       '/reportes/programa-siembra': 'Reportes > Programa de siembra',
+      '/procesos/seguimiento': 'Procesos > Seguimiento de contenedores',
+      '/reportes/solicitud-contenedores': 'Reportes > Solicitud de contenedores',
+      '/reportes/saldo': 'Reportes > Saldo de bulbos',
+      '/reportes/reglas': 'Reportes > Cumplimiento de reglas',
     };
     this.breadcrumb = labels[url.split('?')[0]] ?? 'Maestros';
   }

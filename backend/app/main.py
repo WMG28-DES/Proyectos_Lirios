@@ -318,3 +318,12 @@ except Exception as exc:  # noqa: BLE001 - un fallo aquí no debe tumbar el rest
 
     logging.getLogger("uvicorn.error").warning(
         "Módulo de siembras NO disponible (%s). Ejecute: pip install -r backend/requirements.txt", exc)
+
+try:
+    from routers.contenedores import router as contenedores_router  # noqa: E402
+
+    app.include_router(contenedores_router)
+except Exception as exc:  # noqa: BLE001
+    import logging
+
+    logging.getLogger("uvicorn.error").warning("Módulo de contenedores NO disponible (%s).", exc)
