@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Módulo de siembras - prueba</title>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+  :root { --main:#1CA5B8; --pink:#E44E9D; --gray:#C4D0D9; --row:#E2F6F6; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:13px "Open Sans","Segoe UI",sans-serif; color:#333; background:#fff; }
+  header { background:var(--main); color:#fff; padding:12px 20px; font-weight:700; font-size:16px; }
+  .crumb { padding:8px 20px; color:var(--main); border-bottom:1px solid var(--gray); }
+  main { padding:16px 20px; }
+  .bar { display:flex; gap:10px; align-items:end; flex-wrap:wrap; margin-bottom:14px; }
+  label { display:block; color:#7b8a96; margin-bottom:3px; }
+  select, input { padding:6px 8px; border:1px solid var(--gray); border-radius:4px; font:inherit; min-width:150px; }
+  button { background:var(--main); color:#fff; border:1px solid var(--main); border-radius:4px; padding:7px 14px; font:inherit; font-weight:600; cursor:pointer; }
+  button.out { background:#fff; color:var(--main); }
+  button:disabled { opacity:.5; cursor:wait; }
+  .kpis { display:flex; gap:12px; flex-wrap:wrap; margin-bottom:14px; }
+  .kpi { border:1px solid var(--gray); border-radius:6px; padding:10px 16px; min-width:150px; }
+  .kpi b { display:block; font-size:20px; color:var(--main); }
+  .box { border:1px solid var(--gray); border-radius:6px; padding:12px; margin-bottom:16px; }
+  table { border-collapse:collapse; width:100%; }
+  th { background:var(--main); color:#fff; padding:6px 8px; text-align:center; position:sticky; top:0; }
+  td { padding:5px 8px; }
+  tr:nth-child(even) td { background:var(--row); }
+  td.n { text-align:right; }
+  .scroll { max-height:380px; overflow:auto; border:1px solid var(--gray); }
+  .msg { padding:8px 12px; border-radius:4px; margin-bottom:10px; display:none; }
+  .msg.ok { background:#e6f4e2; border:1px solid #57A641; display:block; }
+  .msg.err { background:#fbe5e3; border:1px solid #D73D32; display:block; }
+  .msg.warn { background:#fdf0d6; border:1px solid #F29F05; display:block; }
+</style>
+</head>
+<body>
+<header>Módulo de siembras</header>
+<div class="crumb">Procesos &gt; Programación de siembras</div>
+<main>
+  <div id="msg" class="msg"></div>
+  <div class="bar">
+    <div><label>Semana de corte (empalme)</label><input id="corte" type="number" placeholder="Vacío = plan nuevo (ej. 202720)"></div>
+    <button id="run">Programar siembras</button>
+    <button class="out" id="reload">Recargar</button>
+    <div><label>Flor</label><select id="fFlor"><option value="">Todas</option></select></div>
+    <div><label>Finca</label><select id="fFinca"><option value="">Todas</option></select></div>
+    <div><label>Color</label><select id="fColor"><option value="">Todos</option></select></div>
+  </div>
+  <div class="kpis" id="kpis"></div>
+  <div class="box"><b>Floración: requerido vs proyectado (tallos por semana)</b><canvas id="chart" height="90"></canvas></div>
+  <div class="box"><b>Programa de siembra</b> <span id="count"></span>
+    <div class="scroll"><table id="tbl"></table></div>
+  </div>
+  <div class="box"><b>Alertas</b><ul id="alerts"></ul></div>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const fmt = n => Number(n).toLocaleString("en-US", {maximumFractionDigits:0});
+const fmtDate = s => { const [y,m,d] = s.split("-"); return `${m}/${d}/${y}`; };   // MM/DD/YYYY
+let siembras = [], flor = [], chart;
+
+function msg(text, cls) { const m = $("msg"); m.textContent = text; m.className = "msg " + cls; }
+
+async function api(path, opts) {
+  const r = await fetch("/api" + path, opts);
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(j.detail || r.statusText);
+  return j;
+}
+
+function fillSelect(id, values) {
+  const sel = $(id), cur = sel.value;
+  sel.innerHTML = sel.options[0].outerHTML + [...new Set(values)].sort().map(v => `<option>${v}</option>`).join("");
+  sel.value = cur;
+}
+
+function render() {
+  const fl = $("fFlor").value, fi = $("fFinca").value, co = $("fColor").value;
+  const S = siembras.filter(s => (!fl || s.LIRIO === fl) && (!fi || s.Finca === fi) && (!co || s["Grupo Color"] === co));
+  const F = flor.filter(f => (!fl || f.Flor === fl) && (!co || f.Color.toUpperCase().replace(/ /g,"") === co.toUpperCase().replace(/ /g,"") || true));
+  // KPIs
+  const req = F.reduce((a,x) => a + x.Requerido, 0), proy = F.reduce((a,x) => a + x.Proyectado, 0);
+  const dif = F.reduce((a,x) => a + Math.abs(x.Diferencia), 0);
+  $("kpis").innerHTML = [
+    ["Cumplimiento", req ? (100*Math.max(0, 1-dif/req)).toFixed(1)+" %" : "-"],
+    ["Requerido", fmt(req)], ["Proyectado", fmt(proy)],
+    ["Siembras", fmt(S.length)], ["Bulbos", fmt(S.reduce((a,x)=>a+x["Asignacion Bulbos"],0))],
+    ["Camas", fmt(S.reduce((a,x)=>a+x.Camas,0))],
+  ].map(([k,v]) => `<div class="kpi">${k}<b>${v}</b></div>`).join("");
+  // gráfica
+  const byW = {};
+  F.forEach(x => { (byW[x.Semana] ??= {r:0,p:0}); byW[x.Semana].r += x.Requerido; byW[x.Semana].p += x.Proyectado; });
+  const weeks = Object.keys(byW).sort();
+  if (chart) chart.destroy();
+  chart = new Chart($("chart"), { type:"bar", data:{ labels:weeks, datasets:[
+    { label:"Requerido", data:weeks.map(w=>byW[w].r), backgroundColor:"#C4D0D9" },
+    { label:"Proyectado", data:weeks.map(w=>byW[w].p), type:"line", borderColor:"#1CA5B8", backgroundColor:"#1CA5B8", pointRadius:2 } ]},
+    options:{ plugins:{legend:{position:"bottom"}}, scales:{ y:{ ticks:{ callback:v=>fmt(v) } } } } });
+  // tabla
+  const cols = ["Fecha Siembra","Semana Siembra","LIRIO","Grupo Color","VARIEDAD","PROVEEDOR","CALIBRES","Asignacion Bulbos","Finca","Camas","Tipo Curva","Curva Usada","Congelada"];
+  $("count").textContent = `(${fmt(S.length)} filas, se muestran 500)`;
+  $("tbl").innerHTML = "<tr>" + cols.map(c=>`<th>${c}</th>`).join("") + "</tr>" +
+    S.slice(0,500).map(s => "<tr>" + cols.map(c => {
+      let v = s[c]; const num = typeof v === "number";
+      if (c === "Fecha Siembra") v = fmtDate(v);
+      else if (c === "Camas") v = Number(v).toFixed(2);
+      else if (c === "Congelada") v = v ? "Sí" : "No";
+      else if (num) v = fmt(v);
+      return `<td class="${num?'n':''}">${v ?? ""}</td>`;
+    }).join("") + "</tr>").join("");
+}
+
+async function load() {
+  [siembras, flor] = await Promise.all([api("/plan/siembras"), api("/plan/floracion")]);
+  fillSelect("fFlor", siembras.map(s=>s.LIRIO)); fillSelect("fFinca", siembras.map(s=>s.Finca));
+  fillSelect("fColor", siembras.map(s=>s["Grupo Color"]));
+  const al = await api("/plan/alertas-siembra");
+  $("alerts").innerHTML = al.map(a => `<li><b>${a.nivel.toUpperCase()}</b> ${a.mensaje}<br><small>${(a.detalle||"").slice(0,300)}</small></li>`).join("") || "<li>Sin alertas</li>";
+  render();
+}
+
+$("run").onclick = async () => {
+  const corte = $("corte").value ? Number($("corte").value) : null;
+  $("run").disabled = true; msg("Procesando…", "warn");
+  try {
+    const r = await api("/plan/run", { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({semana_corte:corte}) });
+    await load();
+    msg(`Exitoso. ${fmt(r.total_siembras)} siembras, cumplimiento ${r.cumplimiento_pct} %` + (corte ? ` (empalme desde la semana ${corte})` : ""), "ok");
+  } catch (e) { msg("Error: " + e.message, "err"); }
+  $("run").disabled = false;
+};
+$("reload").onclick = () => load().catch(e => msg("Error: " + e.message, "err"));
+["fFlor","fFinca","fColor"].forEach(id => $(id).onchange = render);
+load().catch(() => msg("Aún no hay programa. Pulse «Programar siembras».", "warn"));
+</script>
+</body>
+</html>

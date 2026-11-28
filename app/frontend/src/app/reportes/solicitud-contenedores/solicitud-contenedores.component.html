@@ -1,0 +1,79 @@
+<section class="page">
+  <div class="breadcrumb">Reportes › Solicitud de contenedores</div>
+  <h1 class="page-title"><i class="bi bi-box-seam"></i> Solicitud de contenedores</h1>
+
+  <div class="toolbar">
+    <div class="field">
+      <label>Finca llegada</label>
+      <input [(ngModel)]="finca" placeholder="Ej. El Recuerdo" />
+    </div>
+    <div class="field">
+      <label>Proveedor</label>
+      <input [(ngModel)]="proveedor" placeholder="Ej. BOT" />
+    </div>
+    <div class="field">
+      <label>Semana llegada</label>
+      <input type="number" [(ngModel)]="semana" placeholder="AAAASS" />
+    </div>
+    <div class="field">
+      <label>Calibre</label>
+      <input [(ngModel)]="calibre" placeholder="Ej. 12-14" />
+    </div>
+    <button class="btn btn-primary" (click)="cargar()" [disabled]="loading">
+      <i class="bi bi-funnel"></i> Filtrar
+    </button>
+    <button class="btn btn-secondary" (click)="recalcular()" [disabled]="loading">
+      <i class="bi bi-arrow-repeat"></i> Recalcular
+    </button>
+    <button class="btn btn-ghost" (click)="exportar()">
+      <i class="bi bi-file-earmark-excel"></i> Exportar
+    </button>
+  </div>
+
+  @if (message) {
+    <div class="modal-backdrop" (click)="cerrarMensaje()">
+      <div class="modal-card" [class.modal-exito]="messageType==='ok'" [class.modal-error]="messageType==='error'" [class.modal-info]="messageType==='info'" (click)="$event.stopPropagation()">
+        <header>{{ messageType === 'ok' ? 'Exitoso' : messageType === 'error' ? 'Error' : 'Informativo' }}</header>
+        <div class="body">{{ message }}</div>
+        <footer><button class="btn btn-primary" (click)="cerrarMensaje()">Aceptar</button></footer>
+      </div>
+    </div>
+  }
+
+  <div style="overflow:auto; max-height: 70vh;">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Nº Cont.</th>
+          <th>Semana Llegada</th>
+          <th>Finca llegada</th>
+          <th>Proveedor</th>
+          <th>Variedad</th>
+          <th>Calibres</th>
+          <th>Lirio</th>
+          <th>Semana Siembra</th>
+          <th>Canastillas</th>
+          <th>Bulbos</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (r of rows; track $index) {
+          <tr>
+            <td class="num">{{ r['Numero de contenedor'] }}</td>
+            <td class="num">{{ r['Semana Llegada'] }}</td>
+            <td>{{ r['Finca llegada'] }}</td>
+            <td>{{ r.PROVEEDOR }}</td>
+            <td>{{ r.VARIEDAD }}</td>
+            <td>{{ r.CALIBRES }}</td>
+            <td>{{ r.LIRIO }}</td>
+            <td class="num">{{ r['Semana Siembra'] }}</td>
+            <td class="num">{{ r.Canastillas | numColibri }}</td>
+            <td class="num">{{ r['Asignacion Bulbos'] | numColibri }}</td>
+          </tr>
+        } @empty {
+          <tr><td colspan="10">{{ loading ? 'Cargando…' : 'Sin datos. Pulse Recalcular para programar.' }}</td></tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</section>

@@ -1,0 +1,43 @@
+<section class="page">
+  <div class="breadcrumb">Reportes › Cumplimiento de reglas</div>
+  <h1 class="page-title"><i class="bi bi-shield-check"></i> Cumplimiento de reglas R1–R8</h1>
+
+  <div class="toolbar">
+    <button class="btn btn-primary" (click)="cargar()" [disabled]="loading">
+      <i class="bi bi-arrow-clockwise"></i> Verificar de nuevo
+    </button>
+    <span class="badge badge-ok">CUMPLE</span>
+    <span class="badge badge-alerta">ALERTA</span>
+    <span class="badge badge-error">INCUMPLE</span>
+  </div>
+
+  @if (loading && !reglas.length) {
+    <p>Evaluando reglas con el plan actual…</p>
+  }
+
+  <div class="rules-grid">
+    @for (r of reglas; track r.codigo) {
+      <article class="rule-card">
+        <h3>
+          <span>{{ r.codigo }} · {{ r.nombre }}</span>
+          <span class="badge" [ngClass]="badgeClass(r.estado)">{{ r.estado }}</span>
+        </h3>
+        <div style="color:#6b7c86">{{ r.descripcion }}</div>
+        <div style="margin-top:8px">
+          Evaluados: <strong>{{ r.total_evaluados }}</strong>
+          · Incumplimientos: <strong>{{ r.total_incumplimientos }}</strong>
+          @if (r.alertas) {
+            · Alertas: <strong>{{ r.alertas }}</strong>
+          }
+        </div>
+        @if (r.detalle?.length) {
+          <ul>
+            @for (d of r.detalle.slice(0, 8); track $index) {
+              <li>{{ d }}</li>
+            }
+          </ul>
+        }
+      </article>
+    }
+  </div>
+</section>
