@@ -1,0 +1,62 @@
+<section class="page">
+  <div class="breadcrumb">Reportes › Saldo de bulbos</div>
+  <h1 class="page-title"><i class="bi bi-bar-chart"></i> Saldo de bulbos</h1>
+  <p style="color:#6b7c86;margin-top:0">
+    Saldo = Asignación inicial − Contenedores (reales si ya llegaron; programados si aún no).
+  </p>
+
+  <div class="toolbar">
+    <div class="field">
+      <label>Variedad</label>
+      <input [(ngModel)]="variedad" placeholder="Filtrar variedad" />
+    </div>
+    <div class="field">
+      <label>Proveedor</label>
+      <input [(ngModel)]="proveedor" placeholder="Filtrar proveedor" />
+    </div>
+    <div class="field">
+      <label>Calibre</label>
+      <input [(ngModel)]="calibre" placeholder="Filtrar calibre" />
+    </div>
+    <button class="btn btn-primary" (click)="cargar()" [disabled]="loading">
+      <i class="bi bi-funnel"></i> Filtrar
+    </button>
+  </div>
+
+  <div style="overflow:auto; max-height: 70vh;">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Lirio</th>
+          <th>Variedad</th>
+          <th>Proveedor</th>
+          <th>Calibres</th>
+          <th>Asignación inicial</th>
+          <th>Comprometido / Real</th>
+          <th>Programado</th>
+          <th>Saldo</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (r of rows; track $index) {
+          <tr>
+            <td>{{ r.LIRIO }}</td>
+            <td>{{ r.VARIEDAD }}</td>
+            <td>{{ r.PROVEEDOR }}</td>
+            <td>{{ r.CALIBRES }}</td>
+            <td class="num">{{ r['Asignacion Inicial'] | numColibri }}</td>
+            <td class="num">{{ r.Real | numColibri }}</td>
+            <td class="num">{{ r.Programado | numColibri }}</td>
+            <td class="num"
+                [class.neg]="r.Saldo < 0"
+                [class.zero]="r.Saldo === 0">
+              {{ r.Saldo | numColibri }}
+            </td>
+          </tr>
+        } @empty {
+          <tr><td colspan="8">{{ loading ? 'Cargando…' : 'Sin datos de saldo.' }}</td></tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</section>
