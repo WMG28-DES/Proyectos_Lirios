@@ -219,3 +219,17 @@
   .hero { flex-direction: column; align-items: stretch; }
   .two-cols { grid-template-columns: 1fr; }
 }
+
+.area-chart { width: 100%; height: auto; display: block; }
+.area-chart text { font-size: 11px; fill: #65777f; }
+.dot.line { background: none; border-top: 2px dashed #263940; height: 0; width: 14px; border-radius: 0; }
+.goal.neutro .meter > i { background: #c4d0d9; }
+.goal small.muted { color: #87969c; font-size: 0.78rem; }
+.goal small.fuente { display: block; margin-top: .45rem; padding-top: .4rem; border-top: 1px dashed #e3eaee; color: #1ca5b8; font-size: .72rem; }
+.goal small.fuente b { color: #65777f; }
+.chart-box { position: relative; }
+.area-chart { cursor: crosshair; }
+.tip { position: absolute; pointer-events: none; z-index: 5; transform: translate(12px, -110%); background: #fff; border: 1px solid #c4d0d9;
+  border-radius: 6px; box-shadow: 0 4px 14px rgba(38,57,64,.18); padding: .5rem .7rem; font-size: .78rem; color: #263940; white-space: nowrap; }
+.tip.flip { transform: translate(calc(-100% - 12px), -110%); }
+.tip strong { display: block; margin-bottom: .25rem; color: #1ca5b8; }

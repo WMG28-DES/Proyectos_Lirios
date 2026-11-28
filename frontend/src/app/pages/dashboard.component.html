@@ -2,7 +2,7 @@
   <div>
     <span class="eyebrow">Reportes · Validación de KPIs</span>
     <h1>Tablero de gestión</h1>
-    <p>Fichas de avance, metas de planeación y lectura longitudinal del proceso en el tiempo.</p>
+    <p>Fichas de avance, indicadores de gestión y lectura longitudinal del proceso en el tiempo.</p>
   </div>
   <button type="button" class="btn-primary" (click)="cargar()" [disabled]="loading">
     {{ loading ? 'Actualizando…' : 'Actualizar indicadores' }}
@@ -40,9 +40,9 @@
   <!-- Fichas KPI -->
   <section class="kpi-grid">
     <article class="kpi">
-      <span>Cobertura vs meta</span>
+      <span>Cobertura de la demanda</span>
       <strong>{{ k.cumplimiento_pct | usNumber:1 }}%</strong>
-      <small>Objetivo de gestión ≥ 95%</small>
+      <small>Tallos útiles sobre lo requerido</small>
       <div class="meter"><i [style.width.%]="k.cumplimiento_pct"></i></div>
     </article>
     <article class="kpi">
@@ -53,7 +53,7 @@
     <article class="kpi">
       <span>Proyectado / plan</span>
       <strong>{{ k.proyectado | usNumber }}</strong>
-      <small>Floración estimada o planificada</small>
+      <small>Floración del plan de siembra</small>
     </article>
     <article class="kpi">
       <span>Bulbos en oferta</span>
@@ -72,99 +72,119 @@
     </article>
   </section>
 
-  <!-- Metas -->
+  <!-- Indicadores de gestión -->
   <section class="panel">
     <div class="panel-head">
       <div>
-        <h2>Metas de planeación</h2>
-        <p>Cómo se gestiona el avance frente a los objetivos del proceso</p>
+        <h2>Indicadores de gestión</h2>
+        <p>Cobertura de la demanda, uso de bulbos y desempeño de los contenedores</p>
       </div>
     </div>
     <div class="goals">
-      <article *ngFor="let m of k.metas" class="goal" [class]="estadoClass(m.estado)">
+      <article *ngFor="let m of k.indicadores" class="goal" [class]="estadoClass(m.estado)" [title]="'Cálculo: ' + m.formula">
         <header>
           <strong>{{ m.nombre }}</strong>
-          <span class="badge">{{ m.estado === 'ok' ? 'En meta' : m.estado === 'alerta' ? 'Atención' : 'Bajo' }}</span>
+          <span class="badge" *ngIf="m.estado !== 'sin_dato'">{{ m.estado === 'ok' ? 'Bien' : m.estado === 'alerta' ? 'Atención' : 'Crítico' }}</span>
         </header>
         <div class="goal-values">
-          <b>{{ m.actual | usNumber }}</b>
-          <span>/ meta {{ m.meta | usNumber }} {{ m.unidad }}</span>
+          <b>{{ m.valor | usNumber:(m.unidad === '%' || m.unidad === 'semanas' ? 1 : 0) }}</b>
+          <span>{{ m.unidad }}</span>
         </div>
-        <div class="meter"><i [style.width.%]="metaPct(m)"></i></div>
+        <small class="muted">{{ m.detalle }}</small>
+        <small class="fuente"><b>Fuente:</b> {{ m.fuente }}</small>
       </article>
     </div>
   </section>
 
-  <!-- Gráfica longitudinal demanda vs plan -->
+  <!-- Perspectiva longitudinal: áreas apiladas -->
   <section class="panel">
     <div class="panel-head">
       <div>
-        <h2>Perspectiva longitudinal · Demanda vs plan</h2>
-        <p>Evolución semanal de la meta (requerido) frente a lo proyectado/planificado</p>
+        <h2>Perspectiva longitudinal · Floración proyectada por flor</h2>
+        <p>Áreas apiladas por semana de cosecha frente al requerimiento (línea punteada)</p>
       </div>
       <div class="legend">
-        <span><i class="dot req"></i> Requerido</span>
-        <span><i class="dot proy"></i> Proyectado</span>
+        <span *ngFor="let a of areas"><i class="dot" [style.background]="a.color" [style.opacity]="alfa"></i> {{ a.flor }}</span>
+        <span><i class="dot line"></i> Requerido</span>
       </div>
     </div>
-    <div class="chart" *ngIf="serieVisible().length; else emptySerie">
-      <div class="col" *ngFor="let r of serieVisible()">
-        <div class="bars">
-          <div class="bar req" [style.height]="barHeight(r.Requerido, maxSerie('Requerido'))" [title]="'Requerido: ' + (r.Requerido | usNumber)"></div>
-          <div class="bar proy" [style.height]="barHeight(r.Proyectado, maxSerie('Requerido'))" [title]="'Proyectado: ' + (r.Proyectado | usNumber)"></div>
-        </div>
-        <small>{{ r.Semana }}</small>
-      </div>
+    <div class="chart-box" *ngIf="areas.length; else emptySerie">
+    <svg class="area-chart" (mousemove)="mover($event, 'areas')" (mouseleave)="salir()" [attr.viewBox]="'0 0 ' + W + ' ' + H" role="img"
+         aria-label="Floración proyectada por flor contra requerimiento">
+      <g *ngFor="let t of yTicks">
+        <line [attr.x1]="L" [attr.x2]="W - 14" [attr.y1]="t.y" [attr.y2]="t.y" stroke="#e3eaee" />
+        <text [attr.x]="L - 6" [attr.y]="t.y + 4" text-anchor="end">{{ t.label }}</text>
+      </g>
+      <path *ngFor="let a of areas" [attr.d]="a.path" [attr.fill]="a.color" [attr.fill-opacity]="alfa"
+            [attr.stroke]="a.color" stroke-width="1.2"><title>{{ a.flor }}</title></path>
+      <polyline [attr.points]="lineaReq" fill="none" stroke="#263940" stroke-width="2" stroke-dasharray="5 4" />
+      <text *ngFor="let x of xTicks" [attr.x]="x.x" [attr.y]="H - 10" text-anchor="middle">{{ x.label }}</text>
+      <line *ngIf="tip?.chart === 'areas'" [attr.x1]="tip!.x" [attr.x2]="tip!.x" [attr.y1]="14" [attr.y2]="H - 34" stroke="#263940" stroke-width="1" stroke-dasharray="3 3" />
+    </svg>
+    <ng-container *ngTemplateOutlet="tooltip; context: {chart: 'areas'}"></ng-container>
     </div>
     <ng-template #emptySerie>
-      <p class="muted">Sin serie semanal. Cargue el requerimiento en Configuración › Insumos.</p>
+      <p class="muted">Sin datos para graficar. Ejecute Procesos › Programación para generar la floración proyectada.</p>
     </ng-template>
   </section>
 
-  <div class="two-cols">
-    <!-- Camas en el tiempo -->
-    <section class="panel">
-      <div class="panel-head">
-        <div>
-          <h2>Capacidad de camas en el tiempo</h2>
-          <p>Disponibilidad agregada por semana (gestión de fincas)</p>
-        </div>
+  <!-- Brecha semanal -->
+  <section class="panel" *ngIf="areas.length">
+    <div class="panel-head">
+      <div>
+        <h2>Brecha semanal · Proyectado menos requerido</h2>
+        <p>Por encima de cero hay excedente de tallos; por debajo, faltante</p>
       </div>
-      <div class="chart slim" *ngIf="camasVisible().length; else emptyCamas">
-        <div class="col" *ngFor="let r of camasVisible()">
-          <div class="bars single">
-            <div class="bar camas" [style.height]="barHeight(r.Camas, maxCamas())" [title]="(r.Camas | usNumber:2) + ' camas'"></div>
-          </div>
-          <small>{{ r.Semana }}</small>
-        </div>
+      <div class="legend">
+        <span><i class="dot" style="background:#57A641;opacity:.6"></i> Excedente</span>
+        <span><i class="dot" style="background:#D73D32;opacity:.6"></i> Faltante</span>
       </div>
-      <ng-template #emptyCamas>
-        <p class="muted">Sin disponibilidad de camas cargada.</p>
-      </ng-template>
-    </section>
+    </div>
+    <div class="chart-box">
+    <svg class="area-chart" [attr.viewBox]="'0 0 ' + W + ' ' + H" role="img" aria-label="Brecha semanal" (mousemove)="mover($event, 'brecha')" (mouseleave)="salir()">
+      <g *ngFor="let t of brechaTicks">
+        <line [attr.x1]="L" [attr.x2]="W - 14" [attr.y1]="t.y" [attr.y2]="t.y" stroke="#e3eaee" />
+        <text [attr.x]="L - 6" [attr.y]="t.y + 4" text-anchor="end">{{ t.label }}</text>
+      </g>
+      <path [attr.d]="brechaPos" fill="#57A641" [attr.fill-opacity]="alfa" stroke="#57A641" stroke-width="1.2" />
+      <path [attr.d]="brechaNeg" fill="#D73D32" [attr.fill-opacity]="alfa" stroke="#D73D32" stroke-width="1.2" />
+      <line [attr.x1]="L" [attr.x2]="W - 14" [attr.y1]="brechaCero" [attr.y2]="brechaCero" stroke="#263940" stroke-width="1.2" />
+      <text *ngFor="let x of xTicks" [attr.x]="x.x" [attr.y]="H - 10" text-anchor="middle">{{ x.label }}</text>
+      <line *ngIf="tip?.chart === 'brecha'" [attr.x1]="tip!.x" [attr.x2]="tip!.x" [attr.y1]="14" [attr.y2]="H - 34" stroke="#263940" stroke-width="1" stroke-dasharray="3 3" />
+    </svg>
+    <ng-container *ngTemplateOutlet="tooltip; context: {chart: 'brecha'}"></ng-container>
+    </div>
+  </section>
 
-    <!-- Oferta por flor -->
-    <section class="panel">
-      <div class="panel-head">
-        <div>
-          <h2>Oferta de bulbos por flor</h2>
-          <p>Composición de la asignación (perspectiva de planeación)</p>
-        </div>
+  <ng-template #tooltip let-chart="chart">
+    <div class="tip" *ngIf="tip && tip.chart === chart" [style.left.px]="tip.left" [style.top.px]="tip.top"
+         [class.flip]="tip.left > 520">
+      <strong>Semana {{ tip.semana }}</strong>
+      <div *ngFor="let l of tip.lineas"><i class="dot" [style.background]="l.color"></i>{{ l.texto }}</div>
+    </div>
+  </ng-template>
+
+  <!-- Oferta por flor -->
+  <section class="panel">
+    <div class="panel-head">
+      <div>
+        <h2>Oferta de bulbos por flor</h2>
+        <p>Composición de la asignación (perspectiva de planeación)</p>
       </div>
-      <div class="hbar-list" *ngIf="k.oferta_por_flor?.length; else emptyOferta">
-        <div class="hbar" *ngFor="let o of k.oferta_por_flor">
-          <div class="hbar-label">
-            <span>{{ o.Flor }}</span>
-            <b>{{ o.Bulbos | usNumber }}</b>
-          </div>
-          <div class="meter"><i [style.width.%]="(o.Bulbos / maxOferta()) * 100"></i></div>
+    </div>
+    <div class="hbar-list" *ngIf="k.oferta_por_flor?.length; else emptyOferta">
+      <div class="hbar" *ngFor="let o of k.oferta_por_flor" [title]="o.Flor + ': ' + (o.Bulbos | usNumber) + ' bulbos asignados'">
+        <div class="hbar-label">
+          <span>{{ o.Flor }}</span>
+          <b>{{ o.Bulbos | usNumber }}</b>
         </div>
+        <div class="meter"><i [style.width.%]="(o.Bulbos / maxOferta()) * 100"></i></div>
       </div>
-      <ng-template #emptyOferta>
-        <p class="muted">Sin asignación de bulbos.</p>
-      </ng-template>
-    </section>
-  </div>
+    </div>
+    <ng-template #emptyOferta>
+      <p class="muted">Sin asignación de bulbos.</p>
+    </ng-template>
+  </section>
 
   <!-- Resumen de catálogos -->
   <section class="panel">
@@ -177,8 +197,8 @@
     <div class="mini-cards">
       <article *ngFor="let item of [
         {k:'flores', l:'Flores'}, {k:'fincas', l:'Fincas'}, {k:'proveedores', l:'Proveedores'},
-        {k:'demanda', l:'Demanda'}, {k:'asignaciones', l:'Asignaciones'}, {k:'camas', l:'Camas'},
-        {k:'curvas', l:'Curvas'}, {k:'siembras', l:'Siembras'}, {k:'contenedores', l:'Contenedores'}
+        {k:'demanda', l:'Demanda'}, {k:'asignaciones', l:'Asignaciones'},
+        {k:'siembras', l:'Siembras'}, {k:'contenedores', l:'Contenedores'}
       ]">
         <span>{{ item.l }}</span>
         <strong [class.empty]="!(k.counts[item.k])">{{ k.counts[item.k] | usNumber }}</strong>
