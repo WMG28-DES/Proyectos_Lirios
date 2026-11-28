@@ -10,5 +10,9 @@ export const routes: Routes = [
   { path: 'procesos/programacion', loadComponent: () => import('./pages/siembras/programacion.component').then((m) => m.ProgramacionComponent) },
   { path: 'procesos/reprogramacion', loadComponent: () => import('./pages/siembras/reprogramacion.component').then((m) => m.ReprogramacionComponent) },
   { path: 'reportes/programa-siembra', loadComponent: () => import('./pages/siembras/programa-siembra.component').then((m) => m.ProgramaSiembraComponent) },
+  { path: 'procesos/seguimiento', loadComponent: () => import('./pages/contenedores/seguimiento-contenedores.component').then((m) => m.SeguimientoContenedoresComponent) },
+  { path: 'reportes/solicitud-contenedores', loadComponent: () => import('./pages/contenedores/solicitud-contenedores.component').then((m) => m.SolicitudContenedoresComponent) },
+  { path: 'reportes/saldo', loadComponent: () => import('./pages/contenedores/saldo-bulbos.component').then((m) => m.SaldoBulbosComponent) },
+  { path: 'reportes/reglas', loadComponent: () => import('./pages/contenedores/cumplimiento-reglas.component').then((m) => m.CumplimientoReglasComponent) },
   { path: '**', redirectTo: 'inicio' },
 ];

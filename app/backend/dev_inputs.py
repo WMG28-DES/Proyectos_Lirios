@@ -60,6 +60,9 @@ def load_inputs(folder: Path = INSUMOS_DIR) -> tuple[dict[str, pd.DataFrame], li
         alerts.append({"nivel": "alerta", "insumo": "bulbos_cama",
                        "mensaje": "Falta el parámetro Bulbos x cama",
                        "detalle": "Se usan los valores de la guía: L.A. 3,600; Oriental y Oriental DB 2,200."})
+    from aliases import load_aliases  # equivalencias de curva (Maestros)
+
+    data["variety_alias"] = load_aliases()
     return data, alerts
 
 
