@@ -48,7 +48,7 @@ def test_capacidad_de_camas_respetada(inputs, plan):
     s = plan.siembras.copy()
     s["k"] = s["LIRIO"].str.upper() + "|" + s["Finca"].str.upper() + "|" + s["Semana Siembra"].astype(int).astype(str)
     usado = s.groupby("k")["Camas"].sum()
-    assert (usado <= cap.reindex(usado.index).fillna(0) + 0.05).all()
+    assert (usado <= cap.reindex(usado.index).fillna(0) + 1e-6).all()
 
 
 def test_no_supera_asignacion_de_bulbos(inputs, plan):

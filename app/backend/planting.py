@@ -90,6 +90,11 @@ def _to_date(v) -> date | None:
         return None
 
 
+def _floor2(x: float) -> float:
+    """Camas con 2 decimales redondeadas hacia abajo, para que la suma nunca supere el tope disponible."""
+    return math.floor(x * 100 + 1e-9) / 100
+
+
 def calibre_key(cal: str) -> tuple[int, int]:
     """'10-12' -> (10, 12); se usa para ordenar del más pequeño al más grande."""
     try:
@@ -362,7 +367,7 @@ class PlantingPlanner:
                         "LIRIO": lot.lirio, "Fecha Siembra": plant.isoformat(), "Semana Siembra": pweek,
                         "Grupo Color": lot.grupo_color, "VARIEDAD": lot.variedad, "PROVEEDOR": lot.proveedor,
                         "CALIBRES": lot.calibre, "Crops": lot.crop, "Asignacion Bulbos": bulbos,
-                        "Finca": finca, "Camas": round(camas, 2), "Tipo Curva": tipo,
+                        "Finca": finca, "Camas": _floor2(camas), "Tipo Curva": tipo,
                         "Curva Usada": curve.label + (f" ({','.join(reglas)})" if reglas else ""),
                         "Semana Objetivo": W, "Tallos Proyectados": round(tallos), "Congelada": False,
                         "_key": key, "_proj": proj, "_lot": lot, "_cap": cap_key,
@@ -395,7 +400,7 @@ class PlantingPlanner:
                 for w, t in proj.items():
                     P[w] -= t * best_x
                 row["Asignacion Bulbos"] = b - best_x
-                row["Camas"] = round((b - best_x) / bxc, 2)
+                row["Camas"] = _floor2((b - best_x) / bxc)
                 row["Tallos Proyectados"] = round(sum(proj.values()) * (b - best_x))
                 row["_lot"].saldo += best_x
                 self.camas[row["_cap"]] += best_x / bxc
